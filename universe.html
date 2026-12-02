@@ -213,7 +213,7 @@
 
         #hint {
             position: fixed;
-            bottom: 30px;
+            bottom: max(96px, calc(env(safe-area-inset-bottom) + 78px));
             left: 50%;
             transform: translateX(-50%);
             color: var(--text-muted);
@@ -230,34 +230,91 @@
         }
 
         #homeLink {
+            --home-accent: #d4a5ff;
+            --home-soft: rgba(180, 110, 255, 0.35);
             position: fixed;
-            z-index: 25;
-            top: max(14px, env(safe-area-inset-top));
-            right: max(14px, env(safe-area-inset-right));
-            min-height: 44px;
-            padding: 10px 16px;
+            z-index: 35;
+            left: 50%;
+            bottom: max(18px, env(safe-area-inset-bottom));
+            transform: translateX(-50%);
+            min-height: 52px;
+            padding: 12px 28px;
             display: inline-flex;
             align-items: center;
+            justify-content: center;
+            gap: 12px;
             border-radius: 999px;
-            border: 1px solid rgba(200, 130, 255, 0.45);
-            background: rgba(20, 0, 30, 0.55);
-            color: rgba(255, 230, 250, 0.9);
+            border: 1px solid rgba(210, 170, 255, 0.55);
+            background:
+                linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.02)),
+                rgba(12, 2, 24, 0.72);
+            color: #f3e9ff;
             text-decoration: none;
-            font-family: var(--font-body);
-            font-size: 13px;
-            font-weight: 400;
-            letter-spacing: 1px;
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            transition: all 0.35s ease;
+            font-family: var(--font-display);
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow:
+                0 10px 30px rgba(0, 0, 0, 0.35),
+                0 0 28px var(--home-soft),
+                inset 0 1px 0 rgba(255, 255, 255, 0.18);
+            transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
             cursor: pointer;
             touch-action: manipulation;
+            animation: homeFloat 3.6s ease-in-out infinite;
+            overflow: hidden;
         }
 
-        #homeLink:hover {
-            border-color: rgba(220, 180, 255, 0.85);
-            box-shadow: 0 0 24px rgba(150, 60, 255, 0.4);
+        #homeLink::before {
+            content: '';
+            position: absolute;
+            inset: -40%;
+            background: radial-gradient(circle, rgba(180, 120, 255, 0.28), transparent 58%);
+            opacity: 0.7;
+            pointer-events: none;
+            animation: homeAura 4.5s ease-in-out infinite alternate;
+        }
+
+        #homeLink .home-label,
+        #homeLink .home-icon {
+            position: relative;
+            z-index: 1;
+        }
+
+        #homeLink .home-icon {
+            font-size: 0.78rem;
+            color: var(--home-accent);
+            text-shadow: 0 0 12px var(--home-soft);
+            opacity: 0.95;
+        }
+
+        #homeLink:hover,
+        #homeLink:focus-visible {
+            animation: none;
+            transform: translateX(-50%) translateY(-3px) scale(1.03);
+            border-color: rgba(230, 200, 255, 0.95);
+            box-shadow:
+                0 14px 36px rgba(0, 0, 0, 0.4),
+                0 0 40px rgba(160, 90, 255, 0.45),
+                inset 0 1px 0 rgba(255, 255, 255, 0.25);
+            outline: none;
             color: #fff;
+        }
+
+        #homeLink:active {
+            transform: translateX(-50%) scale(0.98);
+        }
+
+        @keyframes homeFloat {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        @keyframes homeAura {
+            from { opacity: 0.45; transform: scale(0.92); }
+            to { opacity: 0.85; transform: scale(1.08); }
         }
 
         .heart-particle {
@@ -277,7 +334,7 @@
 
         @media (max-width: 768px) {
             #hint {
-                bottom: max(18px, env(safe-area-inset-bottom));
+                bottom: max(96px, calc(env(safe-area-inset-bottom) + 78px));
                 width: calc(100% - 32px);
                 text-align: center;
                 font-size: 11px;
@@ -311,7 +368,11 @@
 </head>
 <body>
 
-    <a id="homeLink" href="index.html">← العوالم</a>
+    <a id="homeLink" href="index.html" aria-label="العودة للعوالم">
+        <span class="home-icon" aria-hidden="true">✦</span>
+        <span class="home-label">العوالم</span>
+        <span class="home-icon" aria-hidden="true">✦</span>
+    </a>
 
     <div id="vignette"></div>
 
@@ -713,7 +774,7 @@
         }
 
         window.addEventListener('click', (event) => {
-            if (event.target.id === 'startButton') return;
+            if (event.target.closest('#homeLink') || event.target.id === 'startButton') return;
             if (!started) return;
             createDOMHearts(event.clientX, event.clientY);
             coreLight.intensity = 18;
