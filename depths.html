@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>أعماق آلاء ✦</title>
+    <title>محيط آلاء ✦</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -251,40 +251,6 @@
             color: #fff;
         }
 
-        #soundButton {
-            position: fixed;
-            z-index: 15;
-            right: 25px;
-            bottom: 25px;
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            border: 1px solid rgba(102,224,255,0.4);
-            background: rgba(0,30,50,0.6);
-            color: #fff;
-            cursor: pointer;
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            font-size: 18px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.4s ease;
-            box-shadow: 0 0 20px rgba(0,150,220,0.2);
-        }
-
-        #soundButton:hover {
-            transform: scale(1.1);
-            border-color: rgba(140,220,255,0.7);
-            box-shadow: 0 0 35px rgba(0,150,220,0.4);
-        }
-
-        #soundButton.active {
-            background: rgba(0,120,200,0.2);
-            border-color: rgba(140,220,255,0.8);
-            box-shadow: 0 0 40px rgba(0,150,220,0.5);
-        }
-
         .heart-particle {
             position: fixed;
             pointer-events: none;
@@ -301,13 +267,6 @@
         }
 
         @media (max-width: 768px) {
-            #soundButton {
-                right: max(12px, env(safe-area-inset-right));
-                bottom: max(12px, env(safe-area-inset-bottom));
-                width: 48px;
-                height: 48px;
-                font-size: 16px;
-            }
             #hint {
                 bottom: max(18px, env(safe-area-inset-bottom));
                 width: calc(100% - 32px);
@@ -349,26 +308,25 @@
 
     <div id="intro">
         <div class="intro-title">إلى آلاء</div>
-        <div class="intro-subtitle">في الأعماق... حيث يسكن النور</div>
-        <button id="startButton">اكتشفي قلب الأعماق ✦</button>
+        <div class="intro-subtitle">في الهدوء… أفكر فيكِ</div>
+        <button id="startButton">ادخلي ✦</button>
     </div>
 
     <div id="message">
-        <div class="message-small">إلى نورٍ في الظلام</div>
+        <div class="message-small">إلى آلاء</div>
         <h1 class="message-title">آلاء</h1>
         <div class="message-line"></div>
         <div class="message-text">
-            حتى في أعمق المحيطات...
+            في اللحظات الهادئة،
             <br>
-            نوركِ يرشدني إليكِ.
+            يكون وجودكِ هو اللي يطمئنني.
             <br><br>
-            <strong>أنتِ نوري.</strong>
+            <strong>أنتِ سكينتي.</strong>
         </div>
     </div>
 
-    <div id="hint">حرّكي الماوس حول الأعماق ✦ انقري للفقاعات</div>
+    <div id="hint">حرّكي إصبعك حول المشهد ✦ انقري لظهور القلوب</div>
 
-    <button id="soundButton" title="تشغيل الصوت">♪</button>
 
     <script type="importmap">
         {
@@ -392,7 +350,9 @@
         scene.fog = new THREE.FogExp2(0x001428, 0.018);
 
         const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 1000);
-        camera.position.set(0, 0.5, 8);
+        const isMobile = window.innerWidth < 768 || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+        const camZ = isMobile ? 12.5 : 8;
+        camera.position.set(0, 0.5, camZ);
         camera.lookAt(0, 0, 0);
 
         const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
@@ -434,7 +394,7 @@
             const x = 16 * Math.pow(Math.sin(t), 3) * r;
             const y = (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * r;
             const z = (Math.random() - 0.5) * 1.2;
-            const scale = 0.15;
+            const scale = (window.innerWidth < 768) ? 0.095 : 0.15;
             heartTargetPositions[i*3] = x * scale;
             heartTargetPositions[i*3+1] = y * scale;
             heartTargetPositions[i*3+2] = z * scale;
@@ -686,7 +646,6 @@
         document.getElementById('startButton').addEventListener('click', () => {
             started = true;
             document.getElementById('intro').classList.add('hidden');
-            initAudio();
             setTimeout(() => document.getElementById('message').classList.add('visible'), 6000);
             setTimeout(() => document.getElementById('hint').classList.add('hide'), 9000);
         });
@@ -699,7 +658,7 @@
                 heart.style.left = x + 'px';
                 heart.style.top = y + 'px';
                 heart.style.color = i % 3 === 0 ? '#ffffff' : (i % 3 === 1 ? '#66e0ff' : '#aa88ff');
-                heart.style.fontSize = (12 + Math.random() * 24) + 'px';
+                heart.style.fontSize = ((isMobile ? 9 : 12) + Math.random() * (isMobile ? 14 : 24)) + 'px';
                 heart.style.textShadow = '0 0 18px #00b4ff, 0 0 45px rgba(0,180,255,0.7)';
                 heart.style.setProperty('--duration', (1.2 + Math.random() * 1.6) + 's');
                 const angle = Math.random() * Math.PI * 2;
@@ -716,83 +675,14 @@
         }
 
         window.addEventListener('click', (event) => {
-            if (event.target.id === 'startButton' || event.target.id === 'soundButton') return;
+            if (event.target.id === 'startButton') return;
             if (!started) return;
             createDOMHearts(event.clientX, event.clientY);
             coreLight.intensity = 12;
             setTimeout(() => coreLight.intensity = 5, 400);
         });
 
-        // ========== AUDIO ==========
-        let audioContext, masterGain, chordInterval, soundEnabled = false, currentChord = 0;
-        const chords = [
-            [130.81, 164.81, 196.00, 261.63], // C3 major
-            [110.00, 130.81, 164.81, 220.00], // A2 minor
-            [87.31, 110.00, 130.81, 174.61],  // F2 major
-            [98.00, 123.47, 146.83, 196.00],  // G2 major
-        ];
-
-        function initAudio() {
-            if (!audioContext) {
-                audioContext = new (window.AudioContext || window.webkitAudioContext)();
-                masterGain = audioContext.createGain();
-                masterGain.gain.value = 0;
-                masterGain.connect(audioContext.destination);
-                const reverb = audioContext.createGain();
-                reverb.gain.value = 0.3;
-                const delay1 = audioContext.createDelay(); delay1.delayTime.value = 0.28;
-                const delay2 = audioContext.createDelay(); delay2.delayTime.value = 0.56;
-                const delay3 = audioContext.createDelay(); delay3.delayTime.value = 0.84;
-                const feedback = audioContext.createGain(); feedback.gain.value = 0.25;
-                reverb.connect(delay1); delay1.connect(delay2); delay2.connect(delay3); delay3.connect(feedback); feedback.connect(delay1);
-                reverb.connect(audioContext.destination);
-                masterGain.connect(reverb);
-            }
-            return audioContext;
-        }
-
-        function playChord() {
-            if (!audioContext || !soundEnabled) return;
-            const chord = chords[currentChord % chords.length];
-            currentChord++;
-            const now = audioContext.currentTime;
-            const duration = 6;
-            chord.forEach((freq, idx) => {
-                const osc = audioContext.createOscillator();
-                osc.type = 'sine';
-                osc.frequency.value = freq;
-                osc.detune.value = (Math.random() - 0.5) * 10;
-                const gain = audioContext.createGain();
-                gain.gain.setValueAtTime(0, now);
-                gain.gain.linearRampToValueAtTime(0.04 + idx * 0.008, now + 1.2);
-                gain.gain.linearRampToValueAtTime(0.03 + idx * 0.006, now + duration - 1);
-                gain.gain.linearRampToValueAtTime(0, now + duration);
-                osc.connect(gain); gain.connect(masterGain);
-                osc.start(now); osc.stop(now + duration);
-            });
-        }
-
-        function toggleSound() {
-            const ctx = initAudio();
-            soundEnabled = !soundEnabled;
-            document.getElementById('soundButton').classList.toggle('active', soundEnabled);
-            document.getElementById('soundButton').textContent = soundEnabled ? '♫' : '♪';
-            if (soundEnabled) {
-                if (ctx.state === 'suspended') ctx.resume();
-                masterGain.gain.linearRampToValueAtTime(0.5, ctx.currentTime + 1);
-                playChord();
-                if (!chordInterval) chordInterval = setInterval(playChord, 6000);
-            } else {
-                masterGain.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.5);
-                clearInterval(chordInterval);
-                chordInterval = null;
-            }
-        }
-
-        document.getElementById('soundButton').addEventListener('click', (e) => {
-            e.stopPropagation();
-            toggleSound();
-        });
+        
 
         // ========== ANIMATION ==========
         function animate() {
@@ -863,8 +753,9 @@
             bgParticles.rotation.x = mouseY * 0.02;
 
             // Camera
-            camera.position.x = mouseX * 1.2;
-            camera.position.y = 0.5 - mouseY * 0.4;
+            camera.position.x = mouseX * (isMobile ? 0.7 : 1.2);
+            camera.position.y = 0.5 - mouseY * (isMobile ? 0.25 : 0.4);
+            camera.position.z = camZ;
             camera.lookAt(heartPoints.position.x, heartPoints.position.y + 0.1, 0);
 
             composer.render();
@@ -883,16 +774,19 @@
         // ========== INIT ==========
         function init() {
             // Performance adaptation
-            if (/Android|iPhone|iPad|iPod|webOS/i.test(navigator.userAgent) || window.innerWidth < 768) {
-                bloomPass.strength = 0.5;
+            if (isMobile) {
+                bloomPass.strength = 0.45;
                 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
-                heartGeometry.setDrawRange(0, Math.floor(heartParticlesCount * 0.7));
+                heartGeometry.setDrawRange(0, Math.floor(heartParticlesCount * 0.65));
+                heartPoints.scale.setScalar(0.82);
+                camera.fov = 58;
+                camera.updateProjectionMatrix();
             }
             animate();
         }
 
         init();
-        console.log('🌊 أعماق آلاء - قلب المحيط');
+        console.log('🌊 محيط آلاء');
     </script>
 </body>
 </html>

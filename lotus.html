@@ -327,7 +327,20 @@
 
         #startButton .heart-icon {
             display: inline-block;
+            font-size: 1.35rem;
+            line-height: 1;
             animation: heartBeat 1.2s ease-in-out infinite;
+        }
+
+        @media (max-width: 768px) {
+            #startButton {
+                padding: 14px 28px;
+                min-width: 64px;
+                min-height: 48px;
+            }
+            #startButton .heart-icon {
+                font-size: 1.2rem;
+            }
         }
 
         @keyframes heartBeat {
@@ -483,56 +496,6 @@
             color: #fff;
         }
 
-        /* ===== SOUND BUTTON ===== */
-        #soundButton {
-            position: fixed;
-            z-index: 15;
-            right: 25px;
-            bottom: 25px;
-            width: 52px;
-            height: 52px;
-            border-radius: 50%;
-            border: 2px solid rgba(255, 150, 200, 0.5);
-            background: linear-gradient(135deg,
-                    rgba(255, 60, 160, 0.2) 0%,
-                    rgba(20, 0, 15, 0.8) 100%);
-            color: #fff;
-            cursor: pointer;
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            font-size: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.5s ease;
-            box-shadow: 0 0 25px rgba(255, 60, 160, 0.3), 0 0 50px rgba(255, 215, 0, 0.1);
-            cursor: pointer;
-        }
-
-        #soundButton:hover {
-            transform: scale(1.12);
-            border-color: rgba(255, 200, 230, 0.9);
-            box-shadow: 0 0 45px rgba(255, 60, 160, 0.6), 0 0 90px rgba(255, 215, 0, 0.2);
-        }
-
-        #soundButton.active {
-            background: linear-gradient(135deg,
-                    rgba(255, 80, 170, 0.35) 0%,
-                    rgba(30, 0, 20, 0.9) 100%);
-            border-color: rgba(255, 200, 230, 1);
-            box-shadow: 0 0 50px rgba(255, 60, 160, 0.7), 0 0 100px rgba(255, 215, 0, 0.25);
-            animation: soundGlow 2s ease-in-out infinite;
-        }
-
-        @keyframes soundGlow {
-            0%,
-            100% {
-                box-shadow: 0 0 50px rgba(255, 60, 160, 0.7), 0 0 100px rgba(255, 215, 0, 0.25);
-            }
-            50% {
-                box-shadow: 0 0 70px rgba(255, 80, 170, 0.9), 0 0 130px rgba(255, 215, 0, 0.4);
-            }
-        }
 
         /* ===== HEART BURST ===== */
         .heart-particle {
@@ -658,13 +621,6 @@
 
         /* ===== RESPONSIVE ===== */
         @media (max-width: 768px) {
-            #soundButton {
-                right: max(12px, env(safe-area-inset-right));
-                bottom: max(12px, env(safe-area-inset-bottom));
-                width: 48px;
-                height: 48px;
-                font-size: 17px;
-            }
             #hint {
                 bottom: max(18px, env(safe-area-inset-bottom));
                 width: calc(100% - 32px);
@@ -740,29 +696,27 @@
         <div class="intro-orb"></div>
         <div class="intro-orb"></div>
         <div class="intro-title">إلى آلاء</div>
-        <div class="intro-subtitle">لم أعرف كيف أهديكِ شيئًا يشبهكِ...</div>
+        <div class="intro-subtitle">شيء بسيط… لكنه من أجلكِ</div>
         <button id="startButton"><span class="heart-icon">♡</span></button>
     </div>
 
     <!-- MESSAGE OVERLAY -->
     <div id="message">
-        <div class="message-small">إلى أجمل شخص في حياتي</div>
+        <div class="message-small">إلى آلاء</div>
         <h1 class="message-title">آلاء</h1>
         <div class="message-line"></div>
         <div class="message-text">
-            من بين كل الأشياء الجميلة في هذا العالم...
+            ما قدرت أقول كل شيء بالكلام،
             <br>
-            هناك شيء واحد يجعل كل شيء أجمل.
+            فحاولت أصنعه هنا.
             <br><br>
-            <strong>انتِ.</strong>
+            <strong>شكرًا إنكِ موجودة في حياتي.</strong>
         </div>
     </div>
 
     <!-- HINT -->
-    <div id="hint">حرّكي الماوس حول الزهرة ✦ انقري للقلوب ✦ استمعي للموسيقى</div>
+    <div id="hint">حرّكي إصبعك حول الزهرة ✦ انقري لظهور القلوب</div>
 
-    <!-- SOUND BUTTON -->
-    <button id="soundButton" title="تشغيل الصوت">♪</button>
 
     <!-- THREE.JS IMPORT MAP -->
     <script type="importmap">
@@ -794,8 +748,14 @@
             0.1,
             1000
         );
-        camera.position.set(0, 2.6, 9.5);
+        const isMobile = window.innerWidth < 768 || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+        const camZ = isMobile ? 13.2 : 9.5;
+        camera.position.set(0, isMobile ? 2.1 : 2.6, camZ);
         camera.lookAt(0, 0.55, 0);
+        if (isMobile) {
+            camera.fov = 52;
+            camera.updateProjectionMatrix();
+        }
 
         const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
         renderer.setSize(window.innerWidth, window.innerHeight);
@@ -891,6 +851,7 @@ scene.add(goldenRim);
         ========================================================= */
         const flower = new THREE.Group();
         flower.position.y = -0.5;
+        if (isMobile) flower.scale.setScalar(0.68);
         scene.add(flower);
 
         /* =========================================================
@@ -1373,7 +1334,7 @@ scene.add(ground);
                 heart.style.top = y + 'px';
                 const colors = ['#ffffff', '#ff66ad', '#ff8cc6', '#ffd700', '#ffc0cb', '#ff1493'];
                 heart.style.color = colors[i % colors.length];
-                heart.style.fontSize = (14 + Math.random() * 32) + 'px';
+                heart.style.fontSize = ((window.innerWidth < 768 ? 10 : 14) + Math.random() * (window.innerWidth < 768 ? 16 : 32)) + 'px';
                 heart.style.textShadow =
                     '0 0 20px #ff1493, 0 0 50px rgba(255,20,147,0.8), 0 0 80px rgba(255,20,147,0.5)';
                 heart.style.setProperty('--duration', (1.5 + Math.random() * 2) + 's');
@@ -1444,164 +1405,7 @@ scene.add(ground);
         }
 
         /* =========================================================
-           AUDIO SYSTEM (Generative Ambient Music)
-        ========================================================= */
-        let audioContext = null;
-        let masterGain = null;
-        let reverbNode = null;
-        let soundEnabled = false;
-        let audioNodes = [];
-        let chordInterval = null;
-        let arpInterval = null;
-        let currentChordIndex = 0;
-
-        const chords = [
-            { name: 'Cmaj7', freqs: [261.63, 329.63, 392.00, 493.88] },
-            { name: 'Am7', freqs: [220.00, 261.63, 329.63, 392.00] },
-            { name: 'Fmaj7', freqs: [174.61, 220.00, 261.63, 329.63] },
-            { name: 'G', freqs: [196.00, 246.94, 293.66, 392.00] },
-            { name: 'Em7', freqs: [164.81, 196.00, 246.94, 329.63] },
-            { name: 'Dm7', freqs: [146.83, 174.61, 220.00, 261.63] },
-        ];
-
-        function initAudio() {
-            if (!audioContext) {
-                audioContext = new(window.AudioContext || window.webkitAudioContext)();
-                masterGain = audioContext.createGain();
-                masterGain.gain.value = 0;
-                masterGain.connect(audioContext.destination);
-
-                reverbNode = audioContext.createGain();
-                reverbNode.gain.value = 0.4;
-
-                const delay1 = audioContext.createDelay();
-                delay1.delayTime.value = 0.22;
-                const delay2 = audioContext.createDelay();
-                delay2.delayTime.value = 0.44;
-                const delay3 = audioContext.createDelay();
-                delay3.delayTime.value = 0.68;
-                const feedback = audioContext.createGain();
-                feedback.gain.value = 0.28;
-
-                reverbNode.connect(delay1);
-                delay1.connect(delay2);
-                delay2.connect(delay3);
-                delay3.connect(feedback);
-                feedback.connect(delay1);
-                reverbNode.connect(audioContext.destination);
-
-                masterGain.connect(reverbNode);
-            }
-            return audioContext;
-        }
-
-        function playChord() {
-            if (!audioContext || !soundEnabled) return;
-            const chord = chords[currentChordIndex % chords.length];
-            currentChordIndex++;
-
-            const now = audioContext.currentTime;
-            const duration = 4.5;
-
-            chord.freqs.forEach((freq, idx) => {
-                const osc = audioContext.createOscillator();
-                osc.type = 'sine';
-                osc.frequency.value = freq;
-                osc.detune.value = (Math.random() - 0.5) * 6;
-
-                const gain = audioContext.createGain();
-                gain.gain.setValueAtTime(0, now);
-                gain.gain.linearRampToValueAtTime(0.06 + idx * 0.01, now + 1);
-                gain.gain.linearRampToValueAtTime(0.045 + idx * 0.008, now + duration - 0.6);
-                gain.gain.linearRampToValueAtTime(0, now + duration);
-
-                osc.connect(gain);
-                gain.connect(masterGain);
-                osc.start(now);
-                osc.stop(now + duration);
-
-                const osc2 = audioContext.createOscillator();
-                osc2.type = 'sine';
-                osc2.frequency.value = freq * 2;
-                osc2.detune.value = (Math.random() - 0.5) * 3;
-                const gain2 = audioContext.createGain();
-                gain2.gain.setValueAtTime(0, now);
-                gain2.gain.linearRampToValueAtTime(0.01, now + 1.2);
-                gain2.gain.linearRampToValueAtTime(0, now + duration);
-                osc2.connect(gain2);
-                gain2.connect(masterGain);
-                osc2.start(now);
-                osc2.stop(now + duration);
-
-                audioNodes.push({ osc, gain, osc2, gain2 });
-            });
-
-            // Sparkle high notes
-            for (let i = 0; i < 5; i++) {
-                const sparkleOsc = audioContext.createOscillator();
-                sparkleOsc.type = 'sine';
-                sparkleOsc.frequency.value = 1800 + Math.random() * 3000;
-                const sparkleGain = audioContext.createGain();
-                sparkleGain.gain.setValueAtTime(0, now + Math.random() * 2);
-                sparkleGain.gain.linearRampToValueAtTime(0.02, now + 2 + Math.random() * 2);
-                sparkleGain.gain.linearRampToValueAtTime(0, now + 3 + Math.random() * 2);
-                sparkleOsc.connect(sparkleGain);
-                sparkleGain.connect(masterGain);
-                sparkleOsc.start(now);
-                sparkleOsc.stop(now + 6);
-                audioNodes.push({ osc: sparkleOsc, gain: sparkleGain });
-            }
-        }
-
-        function playArpeggio() {
-            if (!audioContext || !soundEnabled) return;
-            const chord = chords[currentChordIndex % chords.length];
-            const now = audioContext.currentTime;
-            const noteDuration = 0.55;
-
-            chord.freqs.forEach((freq, idx) => {
-                setTimeout(() => {
-                    if (!audioContext || !soundEnabled) return;
-                    const osc = audioContext.createOscillator();
-                    osc.type = 'triangle';
-                    osc.frequency.value = freq * 2;
-                    const gain = audioContext.createGain();
-                    gain.gain.setValueAtTime(0, audioContext.currentTime);
-                    gain.gain.linearRampToValueAtTime(0.04, audioContext.currentTime + 0.05);
-                    gain.gain.linearRampToValueAtTime(0, audioContext.currentTime + noteDuration);
-                    osc.connect(gain);
-                    gain.connect(masterGain);
-                    osc.start(audioContext.currentTime);
-                    osc.stop(audioContext.currentTime + noteDuration);
-                }, idx * 250);
-            });
-        }
-
-        function toggleSound() {
-            const ctx = initAudio();
-            soundEnabled = !soundEnabled;
-            const btn = document.getElementById('soundButton');
-            btn.classList.toggle('active', soundEnabled);
-            btn.textContent = soundEnabled ? '♫' : '♪';
-
-            if (soundEnabled) {
-                if (ctx.state === 'suspended') ctx.resume();
-                masterGain.gain.linearRampToValueAtTime(0.7, ctx.currentTime + 1.5);
-                playChord();
-                if (!chordInterval) {
-                    chordInterval = setInterval(playChord, 4500);
-                }
-                if (!arpInterval) {
-                    arpInterval = setInterval(playArpeggio, 2250);
-                }
-            } else {
-                masterGain.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.5);
-                clearInterval(chordInterval);
-                clearInterval(arpInterval);
-                chordInterval = null;
-                arpInterval = null;
-            }
-        }
+           MOUSE
 
         /* =========================================================
            MOUSE / TOUCH TRACKING
@@ -1690,7 +1494,6 @@ scene.add(ground);
         document.getElementById('startButton').addEventListener('click', (event) => {
             started = true;
             document.getElementById('intro').classList.add('hidden');
-            initAudio();
 
             setTimeout(() => {
                 document.getElementById('message').classList.add('visible');
@@ -1719,7 +1522,7 @@ scene.add(ground);
            CLICK / TAP -> HEART BURST
         ========================================================= */
         window.addEventListener('click', (event) => {
-            if (event.target.id === 'startButton' || event.target.id === 'soundButton') return;
+            if (event.target.id === 'startButton') return;
             if (!started) return;
             createHeartExplosion(event.clientX, event.clientY);
             pinkLight.intensity = 14;
@@ -1732,35 +1535,10 @@ scene.add(ground);
             // Cursor active effect
             if (cursorEl) cursorEl.classList.add('active');
             setTimeout(() => cursorEl.classList.remove('active'), 400);
-
-            if (soundEnabled && audioContext) {
-                const now = audioContext.currentTime;
-                const osc = audioContext.createOscillator();
-                osc.type = 'sine';
-                osc.frequency.value = 880 + Math.random() * 250;
-                const gain = audioContext.createGain();
-                gain.gain.setValueAtTime(0.1, now);
-                gain.gain.linearRampToValueAtTime(0, now + 0.5);
-                osc.connect(gain);
-                gain.connect(masterGain);
-                osc.start(now);
-                osc.stop(now + 0.6);
-
-                const osc2 = audioContext.createOscillator();
-                osc2.type = 'sine';
-                osc2.frequency.value = 1320 + Math.random() * 200;
-                const gain2 = audioContext.createGain();
-                gain2.gain.setValueAtTime(0.06, now + 0.05);
-                gain2.gain.linearRampToValueAtTime(0, now + 0.7);
-                osc2.connect(gain2);
-                gain2.connect(masterGain);
-                osc2.start(now + 0.05);
-                osc2.stop(now + 0.75);
-            }
         });
 
         window.addEventListener('touchstart', (event) => {
-            if (event.target.id === 'startButton' || event.target.id === 'soundButton') return;
+            if (event.target.id === 'startButton') return;
             if (!started) return;
             if (event.touches.length > 0) {
                 createHeartExplosion(event.touches[0].clientX, event.touches[0].clientY);
@@ -1771,14 +1549,6 @@ scene.add(ground);
                     goldLight.intensity = 3.5;
                 }, 700);
             }
-        });
-
-        /* =========================================================
-           SOUND BUTTON
-        ========================================================= */
-        document.getElementById('soundButton').addEventListener('click', (event) => {
-            event.stopPropagation();
-            toggleSound();
         });
 
         /* =========================================================
@@ -1901,9 +1671,9 @@ scene.add(ground);
             stemGroup.rotation.x = Math.cos(time * 0.4) * 0.012;
 
             // Camera
-            camera.position.x = mouseX * 1.4;
-            camera.position.y = 2.6 - mouseY * 0.8;
-            camera.position.z = 9.5;
+            camera.position.x = mouseX * (isMobile ? 0.7 : 1.4);
+            camera.position.y = (isMobile ? 2.1 : 2.6) - mouseY * (isMobile ? 0.4 : 0.8);
+            camera.position.z = camZ;
             camera.lookAt(0, 0.58, 0);
 
             // Render
@@ -1948,7 +1718,7 @@ scene.add(ground);
         ========================================================= */
         animate();
 
-        console.log('🌸 إلى آلاء - تجربة تفاعلية فاخرة');
+        console.log('🌸 إلى آلاء');
         console.log('✨ حرك الماوس | انقر للقلوب | استمع للموسيقى');
         console.log('🦋 فراشات ونجوم ساقطة وغبار ذهبي');
     </script>
