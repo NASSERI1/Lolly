@@ -16,8 +16,8 @@
     body { min-height:100svh; overflow:hidden; position:relative; isolation:isolate; }
     #garden { position:fixed; inset:0; width:100%; height:100%; z-index:-1; }
     .sky { position:fixed; inset:0; z-index:-2; overflow:hidden; background:radial-gradient(ellipse at 50% 70%,#462340 0%,#26172e 32%,#151020 67%,#0c0915 100%); }
-    .sky::before { content:''; position:absolute; width:min(76vw,760px); aspect-ratio:1; border-radius:50%; inset-inline-start:50%; top:2%; transform:translateX(50%); background:radial-gradient(circle,rgba(242,177,207,.12),rgba(187,150,211,.055) 45%,transparent 72%); }
-    .moon { position:absolute; width:clamp(110px,19vw,224px); aspect-ratio:1; left:50%; top:13%; transform:translateX(-50%); border-radius:50%; background:radial-gradient(circle at 35% 31%,#fffbed 0%,#fff0d1 31%,#eac9c0 67%,#bd91ae 100%); box-shadow:0 0 30px #fff0d19c,0 0 100px #f5bad25c,0 0 200px #dea3d524; animation:moon 7s ease-in-out infinite; }
+    .sky::before { content:''; position:absolute; width:min(76vw,760px); aspect-ratio:1; border-radius:50%; inset-inline-start:50%; top:28%; transform:translate(-50%,-50%); background:radial-gradient(circle,rgba(242,177,207,.12),rgba(187,150,211,.055) 45%,transparent 72%); }
+    .moon { position:absolute; width:clamp(110px,19vw,224px); aspect-ratio:1; left:50%; top:38%; transform:translate(-50%,-50%); border-radius:50%; background:radial-gradient(circle at 35% 31%,#fffbed 0%,#fff0d1 31%,#eac9c0 67%,#bd91ae 100%); box-shadow:0 0 30px #fff0d19c,0 0 100px #f5bad25c,0 0 200px #dea3d524; animation:moon 7s ease-in-out infinite; }
     .moon::after { content:''; position:absolute; inset:9%; border:1px solid #ffffff42; border-radius:50%; }
     @keyframes moon { 50% { box-shadow:0 0 44px #fff0d1bd,0 0 125px #f5bad280,0 0 220px #dea3d540; } }
     .horizon { position:absolute; inset-inline:0; bottom:0; height:43%; background:linear-gradient(0deg,#090b13 0%,#10101a 22%,#23152a99 72%,transparent); }
@@ -80,8 +80,8 @@
     .flower-mini { transform:scale(.66); opacity:.8; }
     .flower-mini .petal-flower { background:radial-gradient(ellipse at 50% 78%,#effff4 0%,#c9e9ca 20%,#83c299 60%,#4d8876 100%); }
     .flower-mini .flower-center { background:radial-gradient(circle at 35% 30%,#fff9df,#dabd75 60%,#987f50); }
-    @media(max-width:620px) { .hint {max-width:30ch;margin-inline:auto;line-height:1.7}.flower.one{left:-4%}.flower.two{left:10%;bottom:8%}.flower.three{right:-3%}.flower.four{right:12%;bottom:7%}.garden-label{bottom:max(86px,calc(70px + env(safe-area-inset-bottom)))}.moon{top:19%}.intro{top:8vh}.petal{opacity:.62} }
-    @media(max-height:650px) and (min-width:621px) { .intro{top:5vh} .moon{top:12%;width:130px}.flower{bottom:5%}.garden-label{bottom:78px}.hint{margin-top:10px} }
+    @media(max-width:620px) { .hint {max-width:30ch;margin-inline:auto;line-height:1.7}.flower.one{left:-4%}.flower.two{left:10%;bottom:8%}.flower.three{right:-3%}.flower.four{right:12%;bottom:7%}.garden-label{bottom:max(86px,calc(70px + env(safe-area-inset-bottom)))}.moon{top:40%}.intro{top:6vh}.petal{opacity:.62} }
+    @media(max-height:650px) and (min-width:621px) { .intro{top:5vh} .moon{top:36%;width:130px}.flower{bottom:5%}.garden-label{bottom:78px}.hint{margin-top:10px} }
     @media(prefers-reduced-motion:reduce) { *,*::before,*::after {animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important} }
   </style>
 </head>
