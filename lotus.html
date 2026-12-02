@@ -1,0 +1,1956 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>إلى آلاء ♡</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@200;300;400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --pink: #ff72b6;
+            --deep-pink: #ff126e;
+            --gold: #ffd700;
+            --rose-gold: #f7c5a0;
+            --champagne: #f7e7ce;
+            --soft-glow: rgba(255, 50, 150, 0.6);
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.8);
+            --text-muted: rgba(255, 255, 255, 0.5);
+            --bg-dark: #020006;
+            --font-body: 'Tajawal', 'Segoe UI', Tahoma, sans-serif;
+            --font-display: 'Amiri', 'Georgia', serif;
+            --font-accent: 'Reem Kufi', 'Tajawal', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html,
+        body {
+            margin: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: var(--bg-dark);
+            font-family: var(--font-body);
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            -webkit-user-select: none;
+            cursor: none;
+        }
+
+        canvas {
+            display: block;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        /* ===== CUSTOM CURSOR ===== */
+        #cursor {
+            position: fixed;
+            z-index: 40;
+            pointer-events: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 200, 230, 0.9) 0%, rgba(255, 100, 180, 0.4) 40%, transparent 70%);
+            box-shadow: 0 0 25px rgba(255, 100, 180, 0.7), 0 0 60px rgba(255, 50, 150, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.2s ease, height 0.2s ease, opacity 0.3s ease;
+            opacity: 0;
+            mix-blend-mode: screen;
+        }
+        #cursor.visible {
+            opacity: 1;
+        }
+        #cursor.active {
+            width: 40px;
+            height: 40px;
+            box-shadow: 0 0 45px rgba(255, 100, 180, 0.9), 0 0 100px rgba(255, 50, 150, 0.5);
+        }
+
+        /* ===== VIGNETTE OVERLAY ===== */
+        #vignette {
+            position: fixed;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            background: radial-gradient(ellipse at center, transparent 50%, rgba(0, 0, 0, 0.65) 100%);
+            transition: opacity 1.5s ease;
+        }
+
+        /* ===== GOLDEN DUST OVERLAY ===== */
+        #goldDust {
+            position: fixed;
+            inset: 0;
+            z-index: 3;
+            pointer-events: none;
+            opacity: 0.4;
+            mix-blend-mode: screen;
+            background-image:
+                radial-gradient(1px at 20% 30%, rgba(255, 215, 0, 0.6) 0%, transparent 100%),
+                radial-gradient(1.5px at 80% 70%, rgba(255, 215, 0, 0.4) 0%, transparent 100%),
+                radial-gradient(1px at 40% 80%, rgba(255, 200, 150, 0.5) 0%, transparent 100%),
+                radial-gradient(2px at 90% 20%, rgba(255, 215, 0, 0.3) 0%, transparent 100%),
+                radial-gradient(1px at 10% 60%, rgba(255, 180, 200, 0.5) 0%, transparent 100%),
+                radial-gradient(1.5px at 60% 10%, rgba(255, 215, 0, 0.4) 0%, transparent 100%),
+                radial-gradient(1px at 30% 90%, rgba(255, 200, 220, 0.5) 0%, transparent 100%),
+                radial-gradient(2px at 70% 50%, rgba(255, 215, 0, 0.3) 0%, transparent 100%),
+                radial-gradient(1px at 50% 40%, rgba(255, 230, 180, 0.6) 0%, transparent 100%),
+                radial-gradient(1.5px at 15% 20%, rgba(255, 215, 0, 0.5) 0%, transparent 100%);
+            animation: goldDustDrift 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes goldDustDrift {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 0.35;
+            }
+            50% {
+                transform: translateY(-12px) scale(1.06);
+                opacity: 0.55;
+            }
+            100% {
+                transform: translateY(8px) scale(0.98);
+                opacity: 0.4;
+            }
+        }
+
+        /* ===== INTRO SCREEN ===== */
+        #intro {
+            position: fixed;
+            inset: 0;
+            z-index: 20;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            background: radial-gradient(circle at center,
+                    rgba(255, 80, 180, 0.15) 0%,
+                    rgba(40, 0, 25, 0.8) 40%,
+                    rgba(0, 0, 0, 0.98) 75%);
+            transition: opacity 2.5s cubic-bezier(0.4, 0, 0.2, 1),
+                visibility 2.5s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+        }
+
+        #intro.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .intro-orb {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 100, 180, 0.25) 0%, transparent 70%);
+            filter: blur(50px);
+            animation: orbPulse 4s ease-in-out infinite;
+            pointer-events: none;
+        }
+        .intro-orb:nth-child(1) {
+            top: 20%;
+            right: 15%;
+            animation-delay: 0s;
+        }
+        .intro-orb:nth-child(2) {
+            bottom: 25%;
+            left: 10%;
+            animation-delay: 1.5s;
+            width: 400px;
+            height: 400px;
+        }
+        .intro-orb:nth-child(3) {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 500px;
+            height: 500px;
+            animation-delay: 3s;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.12) 0%, transparent 70%);
+        }
+
+        @keyframes orbPulse {
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.7;
+            }
+            50% {
+                transform: scale(1.25);
+                opacity: 1;
+            }
+        }
+
+        .intro-title {
+            color: var(--text-primary);
+            font-family: var(--font-display);
+            font-size: clamp(48px, 9vw, 100px);
+            font-weight: 700;
+            letter-spacing: 8px;
+            text-shadow:
+                0 0 20px rgba(255, 120, 190, 0.9),
+                0 0 70px rgba(255, 30, 150, 0.6),
+                0 0 140px rgba(255, 0, 130, 0.4),
+                0 0 220px rgba(255, 0, 120, 0.2);
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: titleFadeIn 2.5s ease-out 0.4s forwards;
+            position: relative;
+            z-index: 2;
+        }
+
+        @keyframes titleFadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(35px) scale(0.92);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .intro-subtitle {
+            color: var(--text-secondary);
+            font-size: 16px;
+            font-weight: 300;
+            letter-spacing: 8px;
+            margin-bottom: 55px;
+            opacity: 0;
+            animation: subtitleFadeIn 2.5s ease-out 1.2s forwards;
+            position: relative;
+            z-index: 2;
+            font-family: var(--font-accent);
+        }
+
+        @keyframes subtitleFadeIn {
+            0% {
+                opacity: 0;
+                letter-spacing: 3px;
+                filter: blur(8px);
+            }
+            100% {
+                opacity: 1;
+                letter-spacing: 8px;
+                filter: blur(0);
+            }
+        }
+
+        #startButton {
+            position: relative;
+            border: 2px solid rgba(255, 150, 200, 0.7);
+            color: var(--text-primary);
+            background: linear-gradient(135deg,
+                    rgba(255, 60, 160, 0.2) 0%,
+                    rgba(255, 150, 200, 0.1) 50%,
+                    rgba(255, 215, 0, 0.15) 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 18px 55px;
+            border-radius: 100px;
+            cursor: pointer;
+            font-family: var(--font-body);
+            font-size: 18px;
+            font-weight: 500;
+            letter-spacing: 4px;
+            transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow:
+                0 0 35px rgba(255, 60, 160, 0.3),
+                0 0 80px rgba(255, 100, 180, 0.15),
+                inset 0 0 35px rgba(255, 60, 160, 0.08);
+            opacity: 0;
+            animation: buttonFadeIn 2.5s ease-out 1.9s forwards;
+            overflow: hidden;
+            z-index: 2;
+        }
+
+        @keyframes buttonFadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        #startButton::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 150, 200, 0.35) 0%, rgba(255, 215, 0, 0.2) 50%, transparent 70%);
+            transform: translate(-50%, -50%);
+            transition: width 0.7s ease, height 0.7s ease;
+        }
+
+        #startButton:hover::before {
+            width: 400px;
+            height: 400px;
+        }
+
+        #startButton:hover {
+            transform: scale(1.08);
+            background: linear-gradient(135deg,
+                    rgba(255, 60, 160, 0.3) 0%,
+                    rgba(255, 150, 200, 0.15) 50%,
+                    rgba(255, 215, 0, 0.25) 100%);
+            box-shadow:
+                0 0 60px rgba(255, 60, 160, 0.6),
+                0 0 120px rgba(255, 100, 180, 0.3),
+                0 0 200px rgba(255, 215, 0, 0.15),
+                inset 0 0 50px rgba(255, 60, 160, 0.15);
+            border-color: rgba(255, 200, 230, 1);
+        }
+
+        #startButton:active {
+            transform: scale(0.96);
+            transition: all 0.15s ease;
+        }
+
+        #startButton .heart-icon {
+            display: inline-block;
+            animation: heartBeat 1.2s ease-in-out infinite;
+        }
+
+        @keyframes heartBeat {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            25% {
+                transform: scale(1.2);
+            }
+            50% {
+                transform: scale(1);
+            }
+            75% {
+                transform: scale(1.15);
+            }
+        }
+
+        /* ===== MESSAGE OVERLAY ===== */
+        #message {
+            position: fixed;
+            z-index: 10;
+            top: 6%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(94%, 780px);
+            text-align: center;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 4s ease;
+        }
+
+        #message.visible {
+            opacity: 1;
+        }
+
+        .message-small {
+            color: var(--text-secondary);
+            font-size: clamp(13px, 1.8vw, 17px);
+            font-weight: 300;
+            letter-spacing: 10px;
+            margin-bottom: 25px;
+            text-shadow: 0 0 25px rgba(255, 180, 220, 0.6), 0 0 50px rgba(255, 215, 0, 0.3);
+            font-family: var(--font-accent);
+        }
+
+        .message-title {
+            color: var(--text-primary);
+            font-family: var(--font-display);
+            font-size: clamp(52px, 11vw, 120px);
+            font-weight: 700;
+            margin: 0;
+            letter-spacing: 5px;
+            text-shadow:
+                0 0 18px rgba(255, 255, 255, 0.95),
+                0 0 55px rgba(255, 60, 170, 0.95),
+                0 0 120px rgba(255, 0, 140, 0.7),
+                0 0 220px rgba(255, 0, 120, 0.4),
+                0 0 300px rgba(255, 215, 0, 0.2);
+            animation: messageGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes messageGlow {
+            0%,
+            100% {
+                text-shadow: 0 0 18px rgba(255, 255, 255, 0.95), 0 0 55px rgba(255, 60, 170, 0.95), 0 0 120px rgba(255, 0, 140, 0.7), 0 0 220px rgba(255, 0, 120, 0.4), 0 0 300px rgba(255, 215, 0, 0.2);
+            }
+            50% {
+                text-shadow: 0 0 25px rgba(255, 255, 255, 1), 0 0 70px rgba(255, 80, 180, 1), 0 0 150px rgba(255, 30, 150, 0.85), 0 0 280px rgba(255, 0, 130, 0.5), 0 0 350px rgba(255, 215, 0, 0.3);
+            }
+        }
+
+        .message-line {
+            width: 120px;
+            height: 2px;
+            margin: 30px auto;
+            background: linear-gradient(90deg, transparent, rgba(255, 180, 220, 0.9), rgba(255, 215, 0, 0.8), rgba(255, 180, 220, 0.9), transparent);
+            box-shadow: 0 0 30px #ff3d9d, 0 0 60px rgba(255, 215, 0, 0.4);
+        }
+
+        .message-text {
+            color: var(--text-secondary);
+            font-size: clamp(16px, 2.4vw, 23px);
+            line-height: 2.4;
+            font-weight: 300;
+            text-shadow: 0 0 15px rgba(0, 0, 0, 0.9), 0 0 30px rgba(255, 150, 200, 0.3);
+            font-family: var(--font-accent);
+            letter-spacing: 0.5px;
+        }
+
+        .message-text strong {
+            color: #fff;
+            font-weight: 700;
+            font-size: 1.3em;
+            text-shadow:
+                0 0 35px rgba(255, 120, 190, 0.9),
+                0 0 70px rgba(255, 60, 160, 0.6),
+                0 0 120px rgba(255, 215, 0, 0.4);
+            font-family: var(--font-display);
+            letter-spacing: 2px;
+        }
+
+        /* ===== HINT ===== */
+        #hint {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 300;
+            letter-spacing: 4px;
+            z-index: 8;
+            transition: opacity 1.5s ease;
+            pointer-events: none;
+            font-family: var(--font-accent);
+            text-shadow: 0 0 15px rgba(255, 150, 200, 0.5);
+        }
+
+        #hint.hide {
+            opacity: 0;
+        }
+
+        /* ===== HOME LINK ===== */
+        #homeLink {
+            position: fixed;
+            z-index: 25;
+            top: max(14px, env(safe-area-inset-top));
+            right: max(14px, env(safe-area-inset-right));
+            min-height: 44px;
+            padding: 10px 16px;
+            display: inline-flex;
+            align-items: center;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 150, 200, 0.45);
+            background: rgba(20, 0, 15, 0.55);
+            color: rgba(255, 230, 240, 0.9);
+            text-decoration: none;
+            font-family: var(--font-body);
+            font-size: 13px;
+            font-weight: 400;
+            letter-spacing: 1px;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: all 0.35s ease;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        #homeLink:hover {
+            border-color: rgba(255, 180, 220, 0.85);
+            box-shadow: 0 0 24px rgba(255, 80, 160, 0.35);
+            color: #fff;
+        }
+
+        /* ===== SOUND BUTTON ===== */
+        #soundButton {
+            position: fixed;
+            z-index: 15;
+            right: 25px;
+            bottom: 25px;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 150, 200, 0.5);
+            background: linear-gradient(135deg,
+                    rgba(255, 60, 160, 0.2) 0%,
+                    rgba(20, 0, 15, 0.8) 100%);
+            color: #fff;
+            cursor: pointer;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.5s ease;
+            box-shadow: 0 0 25px rgba(255, 60, 160, 0.3), 0 0 50px rgba(255, 215, 0, 0.1);
+            cursor: pointer;
+        }
+
+        #soundButton:hover {
+            transform: scale(1.12);
+            border-color: rgba(255, 200, 230, 0.9);
+            box-shadow: 0 0 45px rgba(255, 60, 160, 0.6), 0 0 90px rgba(255, 215, 0, 0.2);
+        }
+
+        #soundButton.active {
+            background: linear-gradient(135deg,
+                    rgba(255, 80, 170, 0.35) 0%,
+                    rgba(30, 0, 20, 0.9) 100%);
+            border-color: rgba(255, 200, 230, 1);
+            box-shadow: 0 0 50px rgba(255, 60, 160, 0.7), 0 0 100px rgba(255, 215, 0, 0.25);
+            animation: soundGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes soundGlow {
+            0%,
+            100% {
+                box-shadow: 0 0 50px rgba(255, 60, 160, 0.7), 0 0 100px rgba(255, 215, 0, 0.25);
+            }
+            50% {
+                box-shadow: 0 0 70px rgba(255, 80, 170, 0.9), 0 0 130px rgba(255, 215, 0, 0.4);
+            }
+        }
+
+        /* ===== HEART BURST ===== */
+        .heart-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 30;
+            will-change: transform, opacity;
+            animation: heartFloat var(--duration) cubic-bezier(0.15, 0.8, 0.3, 1) forwards;
+            filter: drop-shadow(0 0 15px rgba(255, 20, 147, 0.9)) drop-shadow(0 0 40px rgba(255, 20, 147, 0.5));
+        }
+
+        @keyframes heartFloat {
+            0% {
+                transform: translate(-50%, -50%) scale(0) rotate(0deg);
+                opacity: 0;
+            }
+            12% {
+                transform: translate(-50%, -50%) scale(1.3) rotate(6deg);
+                opacity: 1;
+            }
+            25% {
+                transform: translate(-50%, -50%) scale(1) rotate(-4deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.1) rotate(var(--rot));
+                opacity: 0;
+            }
+        }
+
+        /* ===== SPARKLE TRAIL ===== */
+        .sparkle-trail {
+            position: fixed;
+            pointer-events: none;
+            z-index: 28;
+            will-change: transform, opacity;
+            animation: sparkleFade 1.2s ease-out forwards;
+            border-radius: 50%;
+            background: radial-gradient(circle,
+                    rgba(255, 255, 255, 0.95) 0%,
+                    rgba(255, 200, 230, 0.6) 30%,
+                    rgba(255, 150, 200, 0.25) 60%,
+                    transparent 80%);
+            filter: blur(1px);
+        }
+
+        @keyframes sparkleFade {
+            0% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(0);
+                opacity: 0;
+            }
+        }
+
+        /* ===== SHOOTING STAR ===== */
+        .shooting-star {
+            position: fixed;
+            pointer-events: none;
+            z-index: 6;
+            width: 3px;
+            height: 3px;
+            border-radius: 50%;
+            background: #fff;
+            box-shadow: 0 0 10px #fff, 0 0 30px #ffd700, 0 0 60px #ffd700;
+            animation: shootStar 2.5s ease-out forwards;
+        }
+        .shooting-star::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 150px;
+            height: 2px;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 215, 0, 0.5) 40%, transparent 100%);
+            transform: translate(-50%, -50%) rotate(var(--angle));
+            border-radius: 50%;
+        }
+
+        @keyframes shootStar {
+            0% {
+                transform: translate(var(--startX), var(--startY)) scale(1);
+                opacity: 1;
+            }
+            70% {
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--endX), var(--endY)) scale(0.3);
+                opacity: 0;
+            }
+        }
+
+        /* ===== BUTTERFLY ===== */
+        .butterfly {
+            position: fixed;
+            pointer-events: none;
+            z-index: 5;
+            font-size: 24px;
+            animation: butterflyFly var(--flyDuration) ease-in-out infinite alternate;
+            filter: drop-shadow(0 0 12px rgba(255, 180, 220, 0.8)) drop-shadow(0 0 30px rgba(255, 215, 0, 0.4));
+        }
+
+        @keyframes butterflyFly {
+            0% {
+                transform: translate(0, 0) rotate(-8deg) scale(1);
+            }
+            25% {
+                transform: translate(40px, -30px) rotate(5deg) scale(0.95);
+            }
+            50% {
+                transform: translate(-20px, -60px) rotate(-3deg) scale(1.05);
+            }
+            75% {
+                transform: translate(30px, -40px) rotate(8deg) scale(0.98);
+            }
+            100% {
+                transform: translate(-10px, -70px) rotate(-5deg) scale(1);
+            }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            #soundButton {
+                right: max(12px, env(safe-area-inset-right));
+                bottom: max(12px, env(safe-area-inset-bottom));
+                width: 48px;
+                height: 48px;
+                font-size: 17px;
+            }
+            #hint {
+                bottom: max(18px, env(safe-area-inset-bottom));
+                width: calc(100% - 32px);
+                text-align: center;
+                font-size: 11px;
+                letter-spacing: 2px;
+                line-height: 1.6;
+            }
+            .message-small {
+                letter-spacing: 4px;
+            }
+            #message {
+                padding: 24px 18px;
+            }
+            .message-text {
+                font-size: clamp(15px, 4.2vw, 18px);
+                line-height: 1.9;
+                max-width: 92vw;
+            }
+            #cursor {
+                display: none;
+            }
+            body {
+                cursor: auto;
+            }
+            .butterfly {
+                font-size: 18px;
+            }
+            #startButton {
+                min-height: 48px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            #startButton {
+                padding: 14px 28px;
+                font-size: 15px;
+                letter-spacing: 2px;
+            }
+            .intro-title {
+                letter-spacing: 3px;
+                font-size: clamp(36px, 11vw, 56px);
+            }
+            .intro-subtitle {
+                font-size: 13px;
+                letter-spacing: 2px;
+                padding: 0 16px;
+                line-height: 1.7;
+            }
+            .message-title {
+                font-size: clamp(42px, 12vw, 70px);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <a id="homeLink" href="index.html">← العوالم</a>
+
+    <!-- CUSTOM CURSOR -->
+    <div id="cursor"></div>
+
+    <!-- VIGNETTE OVERLAY -->
+    <div id="vignette"></div>
+
+    <!-- GOLDEN DUST OVERLAY -->
+    <div id="goldDust"></div>
+
+    <!-- INTRO SCREEN -->
+    <div id="intro">
+        <div class="intro-orb"></div>
+        <div class="intro-orb"></div>
+        <div class="intro-orb"></div>
+        <div class="intro-title">إلى آلاء</div>
+        <div class="intro-subtitle">لم أعرف كيف أهديكِ شيئًا يشبهكِ...</div>
+        <button id="startButton"><span class="heart-icon">♡</span></button>
+    </div>
+
+    <!-- MESSAGE OVERLAY -->
+    <div id="message">
+        <div class="message-small">إلى أجمل شخص في حياتي</div>
+        <h1 class="message-title">آلاء</h1>
+        <div class="message-line"></div>
+        <div class="message-text">
+            من بين كل الأشياء الجميلة في هذا العالم...
+            <br>
+            هناك شيء واحد يجعل كل شيء أجمل.
+            <br><br>
+            <strong>انتِ.</strong>
+        </div>
+    </div>
+
+    <!-- HINT -->
+    <div id="hint">حرّكي الماوس حول الزهرة ✦ انقري للقلوب ✦ استمعي للموسيقى</div>
+
+    <!-- SOUND BUTTON -->
+    <button id="soundButton" title="تشغيل الصوت">♪</button>
+
+    <!-- THREE.JS IMPORT MAP -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+
+    <script type="module">
+        import * as THREE from 'three';
+        import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+        import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+        import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+        import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+        /* =========================================================
+           SCENE / CAMERA / RENDERER
+        ========================================================= */
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x020006);
+        scene.fog = new THREE.FogExp2(0x08000c, 0.028);
+
+        const camera = new THREE.PerspectiveCamera(
+            55,
+            window.innerWidth / window.innerHeight,
+            0.1,
+            1000
+        );
+        camera.position.set(0, 2.6, 9.5);
+        camera.lookAt(0, 0.55, 0);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.15;
+        document.body.appendChild(renderer.domElement);
+
+        /* =========================================================
+           POST-PROCESSING (BLOOM)
+        ========================================================= */
+        const composer = new EffectComposer(renderer);
+        const renderPass = new RenderPass(scene, camera);
+        composer.addPass(renderPass);
+
+        const bloomPass = new UnrealBloomPass(
+            new THREE.Vector2(window.innerWidth, window.innerHeight),
+            0.65,
+            0.7,
+            0.12
+        );
+        composer.addPass(bloomPass);
+
+        const outputPass = new OutputPass();
+        composer.addPass(outputPass);
+
+        /* =========================================================
+           LIGHTING
+        ========================================================= */
+        const ambient = new THREE.AmbientLight(0xffc0d8, 0.22);
+scene.add(ambient);
+
+const pinkLight = new THREE.PointLight(
+    0xff197f,
+    4.5,
+    22,
+    1.5
+);
+pinkLight.position.set(0, 2.4, 0);
+pinkLight.castShadow = true;
+pinkLight.shadow.mapSize.set(512, 512);
+pinkLight.shadow.radius = 6;
+scene.add(pinkLight);
+
+const goldLight = new THREE.PointLight(
+    0xffd700,
+    2.0,
+    18,
+    1.5
+);
+goldLight.position.set(1.5, 3.5, 1);
+goldLight.castShadow = true;
+goldLight.shadow.mapSize.set(512, 512);
+scene.add(goldLight);
+
+const whiteLight = new THREE.PointLight(
+    0xffffff,
+    1.5,
+    16,
+    1.2
+);
+whiteLight.position.set(0, 5.5, 3.5);
+scene.add(whiteLight);
+
+const rimLight = new THREE.DirectionalLight(
+    0xff88c8,
+    0.5
+);
+rimLight.position.set(-3.5, 2.5, -4.5);
+scene.add(rimLight);
+
+const bottomGlow = new THREE.PointLight(
+    0xff3d99,
+    0.8,
+    9,
+    1.6
+);
+bottomGlow.position.set(0, -0.8, 0);
+scene.add(bottomGlow);
+
+const goldenRim = new THREE.DirectionalLight(
+    0xffd700,
+    0.7
+);
+goldenRim.position.set(2.5, 1.5, 3);
+scene.add(goldenRim);
+
+        /* =========================================================
+           FLOWER GROUP
+        ========================================================= */
+        const flower = new THREE.Group();
+        flower.position.y = -0.5;
+        scene.add(flower);
+
+        /* =========================================================
+           PETAL MATERIAL + GEOMETRY (organic shape)
+        ========================================================= */
+        const petalMaterial = new THREE.MeshPhysicalMaterial({
+            color: 0xff78b8,
+            emissive: 0xff3f8f,
+            emissiveIntensity: 0.08,
+        
+            roughness: 0.30,
+            metalness: 0.01,
+        
+            transmission: 0.10,
+            thickness: 0.35,
+        
+            clearcoat: 0.35,
+            clearcoatRoughness: 0.20,
+        
+            transparent: true,
+            opacity: 0.96,
+            side: THREE.DoubleSide,
+        
+            envMapIntensity: 0.45,
+        
+            iridescence: 0.04,
+            iridescenceIOR: 1.3,
+        });
+        function createPetalShape() {
+            const shape = new THREE.Shape();
+            shape.moveTo(0, 0);
+            shape.bezierCurveTo(0.75, 0.95, 1.3, 2.7, 0.15, 4.8);
+            shape.bezierCurveTo(-1.2, 2.9, -0.75, 1.05, 0, 0);
+            return shape;
+        }
+
+        const petalGeometry = new THREE.ExtrudeGeometry(createPetalShape(), {
+            depth: 0.08,
+            bevelEnabled: true,
+            bevelSegments: 5,
+            bevelSize: 0.035,
+            bevelThickness: 0.025,
+            steps: 4,
+            curveSegments: 50,
+        });
+        petalGeometry.center();
+
+        /* =========================================================
+           PETALS (5 layered bloom)
+        ========================================================= */
+        const petals = [];
+        const layers = [
+            { count: 7, scale: 0.45, height: 0.0, spread: 0.68, tilt: 0.05 },
+            { count: 9, scale: 0.58, height: 0.07, spread: 0.88, tilt: 0.08 },
+            { count: 11, scale: 0.72, height: 0.13, spread: 1.08, tilt: 0.10 },
+            { count: 13, scale: 0.87, height: 0.19, spread: 1.28, tilt: 0.12 },
+            { count: 15, scale: 1.0, height: 0.25, spread: 1.48, tilt: 0.14 },
+        ];
+
+        layers.forEach((layer, layerIndex) => {
+            for (let i = 0; i < layer.count; i++) {
+                const pivot = new THREE.Group();
+                const petal = new THREE.Mesh(petalGeometry, petalMaterial);
+                const angle = (i / layer.count) * Math.PI * 2 + layerIndex * 0.17;
+
+                pivot.rotation.y = angle;
+                petal.scale.set(layer.scale, layer.scale, layer.scale);
+                petal.position.y = layer.height;
+                petal.rotation.x = -0.1 - layer.tilt;
+                petal.rotation.z = 0;
+                petal.castShadow = true;
+                petal.receiveShadow = true;
+
+                pivot.add(petal);
+                flower.add(pivot);
+
+                petals.push({
+                    mesh: petal,
+                    pivot: pivot,
+                    layer: layerIndex,
+                    closed: -0.1 - layer.tilt,
+                    open: -0.1 - layer.tilt - layer.spread,
+                    baseTilt: layer.tilt,
+                });
+            }
+        });
+
+        /* =========================================================
+           INNER GLOW PETALS
+        ========================================================= */
+        const innerPetalMaterial = new THREE.MeshBasicMaterial({
+            color: 0xffb9d9,
+            transparent: true,
+            opacity: 0.035,
+            side: THREE.DoubleSide,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false,
+        });
+
+        for (let i = 0; i < 12; i++) {
+            const petal = new THREE.Mesh(petalGeometry, innerPetalMaterial);
+            const angle = (i / 12) * Math.PI * 2;
+            petal.scale.set(0.38, 0.38, 0.38);
+            petal.rotation.y = angle;
+            petal.rotation.x = -0.85;
+            petal.position.y = 0.6;
+            flower.add(petal);
+        }
+
+        /* =========================================================
+           STEM + LEAVES
+        ========================================================= */
+        const stemGroup = new THREE.Group();
+
+        const stemCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0, 0.6, 0),
+        new THREE.Vector3(0.04, -0.45, 0.02),
+        new THREE.Vector3(-0.08, -1.35, -0.02),
+        new THREE.Vector3(0.06, -2.30, 0.03),
+        new THREE.Vector3(-0.02, -3.4, 0),
+    ]);
+        const stemGeometry = new THREE.TubeGeometry(stemCurve, 80, 0.13, 32, false);
+        const stemMaterial = new THREE.MeshStandardMaterial({
+            color: 0x2d5a27,
+            roughness: 0.45,
+            metalness: 0.12,
+            emissive: 0x0a1a08,
+            emissiveIntensity: 0.35,
+        });
+        const stem = new THREE.Mesh(stemGeometry, stemMaterial);
+        stem.castShadow = true;
+        stem.receiveShadow = true;
+        stemGroup.add(stem);
+
+        const leafShape = new THREE.Shape();
+        leafShape.moveTo(0, 0);
+        leafShape.bezierCurveTo(0.95, 0.75, 1.6, 2.8, 0, 5.2);
+        leafShape.bezierCurveTo(-1.4, 3.0, -0.85, 0.85, 0, 0);
+
+        const leafGeometry = new THREE.ExtrudeGeometry(leafShape, {
+            depth: 0.045,
+            bevelEnabled: true,
+            bevelSegments: 3,
+            bevelSize: 0.02,
+            steps: 3,
+            curveSegments: 40,
+        });
+        leafGeometry.center();
+
+        const leafMaterial = new THREE.MeshStandardMaterial({
+            color: 0x438a48,
+            roughness: 0.48,
+            metalness: 0.015,
+            emissive: 0x0a1c0b,
+            emissiveIntensity: 0.06,
+            side: THREE.DoubleSide,
+        });
+        const leaf1 = new THREE.Mesh(leafGeometry, leafMaterial);
+        leaf1.scale.set(0.58, 0.58, 0.58);
+        leaf1.position.set(0.38, -0.95, 0.02);
+        leaf1.rotation.z = -0.95;
+        leaf1.rotation.y = 0.35;
+        leaf1.rotation.x = 0.25;
+        
+        stemGroup.add(leaf1);
+
+        const leaf2 = new THREE.Mesh(leafGeometry, leafMaterial);
+        leaf2.scale.set(0.50, 0.50, 0.50);
+        leaf2.position.set(-0.88, -1.65,- 0.08);
+        leaf2.rotation.z = 0.85;
+        leaf2.rotation.y = -0.40;
+        leaf2.rotation.x = -0.20;
+        stemGroup.add(leaf2);
+
+        const leaf3 = new THREE.Mesh(leafGeometry, leafMaterial);
+        leaf3.scale.set(0.40, 0.40, 0.40);
+        leaf3.position.set(0.58, -2.5, -0.08);
+        leaf3.rotation.z = -0.80;
+        leaf3.rotation.y = 0.30;
+        leaf3.rotation.x = 0.20;
+        stemGroup.add(leaf3);
+
+        flower.add(stemGroup);
+
+        /* =========================================================
+           CORE + GLOW SPHERES
+        ========================================================= */
+        const coreGroup = new THREE.Group();
+        coreGroup.position.y = 0.75;
+        flower.add(coreGroup);
+
+        const coreGeometry = new THREE.SphereGeometry(0.45, 80, 80);
+        const coreMaterial = new THREE.MeshStandardMaterial({
+            color: 0xffe1ec,
+            roughness: 0.32,
+            metalness: 0.0,
+            emissive: 0xffa8c4,
+            emissiveIntensity: 0.07,
+        });
+        const core = new THREE.Mesh(coreGeometry, coreMaterial);
+        core.castShadow = true;
+        coreGroup.add(core);
+
+        const innerCoreGeometry = new THREE.SphereGeometry(0.28, 60, 60);
+        const innerCoreMaterial = new THREE.MeshBasicMaterial({
+            color: 0xffe8f0,
+            transparent: true,
+            opacity: 0.25,
+            depthWrite: false,
+        });
+        const innerCore = new THREE.Mesh(innerCoreGeometry, innerCoreMaterial);
+        coreGroup.add(innerCore);
+
+        const glowMaterial = new THREE.MeshBasicMaterial({
+            color: 0x8a2861,
+            transparent: true,
+            opacity: 0.2,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending,
+        });
+
+        for (let i = 0; i < 3; i++) {
+            const glow = new THREE.Mesh(
+                new THREE.SphereGeometry(
+                    0.52 + i * 0.15,
+                    32,
+                    32
+                ),
+                glowMaterial
+            );
+        
+            glow.scale.setScalar(1 + i * 0.08);
+            coreGroup.add(glow);
+        }
+
+        /* =========================================================
+           STAMENS (tiny filaments around core)
+        ========================================================= */
+        const stamenGroup = new THREE.Group();
+        stamenGroup.position.y = 0.75;
+        flower.add(stamenGroup);
+
+        const stamenMaterial = new THREE.MeshBasicMaterial({
+            color: 0xffe0ee,
+            transparent: true,
+            opacity: 0.85,
+        });
+
+        for (let i = 0; i < 55; i++) {
+            const angle = Math.random() * Math.PI * 2;
+            const radius = 0.48 + Math.random() * 0.35;
+            const heightOffset = Math.random() * 0.45 - 0.12;
+            const stamen = new THREE.Mesh(
+                new THREE.SphereGeometry(0.03 + Math.random() * 0.018, 10, 10),
+                stamenMaterial
+            );
+            stamen.position.set(
+                Math.cos(angle) * radius,
+                heightOffset,
+                Math.sin(angle) * radius
+            );
+            stamenGroup.add(stamen);
+        }
+
+        /* =========================================================
+           FLOATING PARTICLES (starfield with custom shader)
+        ========================================================= */
+        const particleCount = 2500;
+        const particlePositions = new Float32Array(particleCount * 3);
+        const particleColors = new Float32Array(particleCount * 3);
+        const particleSizes = new Float32Array(particleCount);
+
+        for (let i = 0; i < particleCount; i++) {
+            const radius = 3.5 + Math.random() * 12;
+            const angle = Math.random() * Math.PI * 2;
+            const y = Math.random() * 10 - 2;
+            particlePositions[i * 3] = Math.cos(angle) * radius;
+            particlePositions[i * 3 + 1] = y;
+            particlePositions[i * 3 + 2] = Math.sin(angle) * radius;
+
+            const colorChoice = Math.random();
+            if (colorChoice < 0.4) {
+                particleColors[i * 3] = 1;
+                particleColors[i * 3 + 1] = 0.55;
+                particleColors[i * 3 + 2] = 0.75;
+            } else if (colorChoice < 0.65) {
+                particleColors[i * 3] = 1;
+                particleColors[i * 3 + 1] = 0.8;
+                particleColors[i * 3 + 2] = 0.9;
+            } else if (colorChoice < 0.85) {
+                particleColors[i * 3] = 1;
+                particleColors[i * 3 + 1] = 0.84;
+                particleColors[i * 3 + 2] = 0.6;
+            } else {
+                particleColors[i * 3] = 0.95;
+                particleColors[i * 3 + 1] = 0.75;
+                particleColors[i * 3 + 2] = 1;
+            }
+            particleSizes[i] = Math.random() * 3.5 + 0.8;
+        }
+
+        const particleGeometry = new THREE.BufferGeometry();
+        particleGeometry.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
+        particleGeometry.setAttribute('color', new THREE.BufferAttribute(particleColors, 3));
+        particleGeometry.setAttribute('size', new THREE.BufferAttribute(particleSizes, 1));
+
+        const particleMaterial = new THREE.PointsMaterial({
+            size: 0.05,
+            transparent: true,
+            opacity: 0.8,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false,
+            vertexColors: true,
+            sizeAttenuation: true,
+        });
+
+        const particles = new THREE.Points(particleGeometry, particleMaterial);
+        scene.add(particles);
+
+        /* =========================================================
+           FIREFLIES (wandering glowing orbs)
+        ========================================================= */
+        const fireflies = [];
+        const fireflyCount = 45;
+
+        for (let i = 0; i < fireflyCount; i++) {
+            const firefly = new THREE.Mesh(
+                new THREE.SphereGeometry(0.025 + Math.random() * 0.02, 12, 12),
+                new THREE.MeshBasicMaterial({
+                    color: new THREE.Color().setHSL(0.05 + Math.random() * 0.15, 0.95, 0.72),
+                    transparent: true,
+                    opacity: 0.65 + Math.random() * 0.35,
+                    blending: THREE.AdditiveBlending,
+                    depthWrite: false,
+                })
+            );
+            const startX = (Math.random() - 0.5) * 8;
+            const startY = -0.5 + Math.random() * 5;
+            const startZ = (Math.random() - 0.5) * 8;
+            firefly.position.set(startX, startY, startZ);
+            scene.add(firefly);
+            fireflies.push({
+                mesh: firefly,
+                x: startX,
+                y: startY,
+                z: startZ,
+                speedX: (Math.random() - 0.5) * 0.008,
+                speedY: (Math.random() - 0.5) * 0.006,
+                speedZ: (Math.random() - 0.5) * 0.008,
+                phase: Math.random() * Math.PI * 2,
+                baseOpacity: 0.65 + Math.random() * 0.35,
+            });
+        }
+
+        /* =========================================================
+           FALLING 3D PETALS
+        ========================================================= */
+        const fallingPetals = [];
+        const fallingPetalCount = 22;
+
+        for (let i = 0; i < fallingPetalCount; i++) {
+            const fallingPetal = new THREE.Mesh(
+                petalGeometry,
+                new THREE.MeshStandardMaterial({
+                    color: new THREE.Color().setHSL(0.94 + Math.random() * 0.05, 0.8, 0.75),
+                    roughness: 0.25,
+                    metalness: 0.05,
+                    emissive: 0xff4466,
+                    emissiveIntensity: 0.4,
+                    transparent: true,
+                    opacity: 0.8,
+                    side: THREE.DoubleSide,
+                })
+            );
+            const scale = 0.12 + Math.random() * 0.2;
+            fallingPetal.scale.set(scale, scale, scale);
+            fallingPetal.position.set(
+                (Math.random() - 0.5) * 10,
+                -0.5 + Math.random() * 8,
+                (Math.random() - 0.5) * 8
+            );
+            fallingPetal.rotation.set(
+                Math.random() * Math.PI * 2,
+                Math.random() * Math.PI * 2,
+                Math.random() * Math.PI * 2
+            );
+            fallingPetal.castShadow = true;
+            scene.add(fallingPetal);
+            fallingPetals.push({
+                mesh: fallingPetal,
+                fallSpeed: 0.003 + Math.random() * 0.008,
+                swaySpeed: 0.5 + Math.random() * 1.2,
+                swayAmp: 0.3 + Math.random() * 0.7,
+                rotSpeedX: (Math.random() - 0.5) * 0.02,
+                rotSpeedY: (Math.random() - 0.5) * 0.03,
+                rotSpeedZ: (Math.random() - 0.5) * 0.015,
+                baseY: fallingPetal.position.y,
+                phase: Math.random() * Math.PI * 2,
+            });
+        }
+
+        /* =========================================================
+           ORBITAL RINGS
+        ========================================================= */
+        const rings = [];
+
+        for (let i = 0; i < 4; i++) {
+            const ring = new THREE.Mesh(
+                new THREE.TorusGeometry(2.0 + i * 0.65, 0.012, 16, 220),
+                new THREE.MeshBasicMaterial({
+                    color: i % 2 === 0 ? 0xff3d99 : 0xffd700,
+                    transparent: true,
+                    opacity: 0.35 - i * 0.05,
+                    blending: THREE.AdditiveBlending,
+                    depthWrite: false,
+                })
+            );
+            ring.rotation.x = Math.PI / 2;
+            ring.position.y = -1.0 + i * 0.06;
+            scene.add(ring);
+            rings.push(ring);
+        }
+
+        /* =========================================================
+           GOLDEN RING (luxurious touch)
+        ========================================================= */
+        const goldenRing = new THREE.Mesh(
+            new THREE.TorusGeometry(2.8, 0.015, 20, 300),
+            new THREE.MeshBasicMaterial({
+                color: 0xffd700,
+                transparent: true,
+                opacity: 0.2,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false,
+            })
+        );
+        goldenRing.rotation.x = Math.PI / 2 + 0.15;
+        goldenRing.position.y = 0.2;
+        scene.add(goldenRing);
+
+ /* =========================================================
+   SOFT REFLECTIVE GROUND
+========================================================= */
+const groundGeometry = new THREE.CircleGeometry(16, 200);
+
+const groundMaterial = new THREE.MeshStandardMaterial({
+    color: 0x070308,
+
+    // سطح ناعم وليس مرآة
+    roughness: 0.9,
+    metalness: 0.25,
+
+    transparent: true,
+    opacity: 0.05,
+
+    // انعكاس بيئي خفيف
+    envMapIntensity: 0.05,
+});
+
+const ground = new THREE.Mesh(
+    groundGeometry,
+    groundMaterial
+);
+
+ground.rotation.x = -Math.PI / 2;
+ground.position.y = -1.7;
+ground.receiveShadow = true;
+
+scene.add(ground);
+        /* =========================================================
+           HEART EXPLOSION (DOM-based)
+        ========================================================= */
+        function createHeartExplosion(x, y) {
+            const count = 110;
+            for (let i = 0; i < count; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart-particle';
+                heart.innerHTML = '♥';
+                heart.style.left = x + 'px';
+                heart.style.top = y + 'px';
+                const colors = ['#ffffff', '#ff66ad', '#ff8cc6', '#ffd700', '#ffc0cb', '#ff1493'];
+                heart.style.color = colors[i % colors.length];
+                heart.style.fontSize = (14 + Math.random() * 32) + 'px';
+                heart.style.textShadow =
+                    '0 0 20px #ff1493, 0 0 50px rgba(255,20,147,0.8), 0 0 80px rgba(255,20,147,0.5)';
+                heart.style.setProperty('--duration', (1.5 + Math.random() * 2) + 's');
+
+                const angle = Math.random() * Math.PI * 2;
+                const distance = 130 + Math.random() * 450;
+                const dx = Math.cos(angle) * distance;
+                const dy = Math.sin(angle) * distance - 60;
+                const rot = (Math.random() - 0.5) * 220;
+
+                heart.style.setProperty('--dx', dx + 'px');
+                heart.style.setProperty('--dy', dy + 'px');
+                heart.style.setProperty('--rot', rot + 'deg');
+
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 3800);
+            }
+        }
+
+        /* =========================================================
+           SPARKLE TRAIL
+        ========================================================= */
+        function createSparkleTrail(x, y) {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle-trail';
+            sparkle.style.left = x + 'px';
+            sparkle.style.top = y + 'px';
+            sparkle.style.width = (6 + Math.random() * 10) + 'px';
+            sparkle.style.height = sparkle.style.width;
+            sparkle.style.background =
+                `radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(255,${180 + Math.random() * 40},${220 + Math.random() * 30},0.6) 30%, rgba(255,150,200,0.25) 60%, transparent 80%)`;
+            document.body.appendChild(sparkle);
+            setTimeout(() => sparkle.remove(), 1200);
+        }
+
+        /* =========================================================
+           SHOOTING STAR
+        ========================================================= */
+        function createShootingStar() {
+            const star = document.createElement('div');
+            star.className = 'shooting-star';
+            const startX = Math.random() * window.innerWidth;
+            const startY = Math.random() * window.innerHeight * 0.4;
+            const endX = startX + (Math.random() - 0.5) * 400;
+            const endY = startY + 300 + Math.random() * 300;
+            const angle = Math.atan2(endY - startY, endX - startX) * (180 / Math.PI);
+            star.style.setProperty('--startX', startX + 'px');
+            star.style.setProperty('--startY', startY + 'px');
+            star.style.setProperty('--endX', endX + 'px');
+            star.style.setProperty('--endY', endY + 'px');
+            star.style.setProperty('--angle', angle + 'deg');
+            document.body.appendChild(star);
+            setTimeout(() => star.remove(), 2800);
+        }
+
+        /* =========================================================
+           BUTTERFLY
+        ========================================================= */
+        function createButterfly() {
+            const butterfly = document.createElement('div');
+            butterfly.className = 'butterfly';
+            butterfly.innerHTML = '🦋';
+            butterfly.style.left = Math.random() * window.innerWidth * 0.8 + 'px';
+            butterfly.style.top = Math.random() * window.innerHeight * 0.6 + 'px';
+            butterfly.style.setProperty('--flyDuration', (6 + Math.random() * 8) + 's');
+            document.body.appendChild(butterfly);
+            setTimeout(() => butterfly.remove(), 15000);
+        }
+
+        /* =========================================================
+           AUDIO SYSTEM (Generative Ambient Music)
+        ========================================================= */
+        let audioContext = null;
+        let masterGain = null;
+        let reverbNode = null;
+        let soundEnabled = false;
+        let audioNodes = [];
+        let chordInterval = null;
+        let arpInterval = null;
+        let currentChordIndex = 0;
+
+        const chords = [
+            { name: 'Cmaj7', freqs: [261.63, 329.63, 392.00, 493.88] },
+            { name: 'Am7', freqs: [220.00, 261.63, 329.63, 392.00] },
+            { name: 'Fmaj7', freqs: [174.61, 220.00, 261.63, 329.63] },
+            { name: 'G', freqs: [196.00, 246.94, 293.66, 392.00] },
+            { name: 'Em7', freqs: [164.81, 196.00, 246.94, 329.63] },
+            { name: 'Dm7', freqs: [146.83, 174.61, 220.00, 261.63] },
+        ];
+
+        function initAudio() {
+            if (!audioContext) {
+                audioContext = new(window.AudioContext || window.webkitAudioContext)();
+                masterGain = audioContext.createGain();
+                masterGain.gain.value = 0;
+                masterGain.connect(audioContext.destination);
+
+                reverbNode = audioContext.createGain();
+                reverbNode.gain.value = 0.4;
+
+                const delay1 = audioContext.createDelay();
+                delay1.delayTime.value = 0.22;
+                const delay2 = audioContext.createDelay();
+                delay2.delayTime.value = 0.44;
+                const delay3 = audioContext.createDelay();
+                delay3.delayTime.value = 0.68;
+                const feedback = audioContext.createGain();
+                feedback.gain.value = 0.28;
+
+                reverbNode.connect(delay1);
+                delay1.connect(delay2);
+                delay2.connect(delay3);
+                delay3.connect(feedback);
+                feedback.connect(delay1);
+                reverbNode.connect(audioContext.destination);
+
+                masterGain.connect(reverbNode);
+            }
+            return audioContext;
+        }
+
+        function playChord() {
+            if (!audioContext || !soundEnabled) return;
+            const chord = chords[currentChordIndex % chords.length];
+            currentChordIndex++;
+
+            const now = audioContext.currentTime;
+            const duration = 4.5;
+
+            chord.freqs.forEach((freq, idx) => {
+                const osc = audioContext.createOscillator();
+                osc.type = 'sine';
+                osc.frequency.value = freq;
+                osc.detune.value = (Math.random() - 0.5) * 6;
+
+                const gain = audioContext.createGain();
+                gain.gain.setValueAtTime(0, now);
+                gain.gain.linearRampToValueAtTime(0.06 + idx * 0.01, now + 1);
+                gain.gain.linearRampToValueAtTime(0.045 + idx * 0.008, now + duration - 0.6);
+                gain.gain.linearRampToValueAtTime(0, now + duration);
+
+                osc.connect(gain);
+                gain.connect(masterGain);
+                osc.start(now);
+                osc.stop(now + duration);
+
+                const osc2 = audioContext.createOscillator();
+                osc2.type = 'sine';
+                osc2.frequency.value = freq * 2;
+                osc2.detune.value = (Math.random() - 0.5) * 3;
+                const gain2 = audioContext.createGain();
+                gain2.gain.setValueAtTime(0, now);
+                gain2.gain.linearRampToValueAtTime(0.01, now + 1.2);
+                gain2.gain.linearRampToValueAtTime(0, now + duration);
+                osc2.connect(gain2);
+                gain2.connect(masterGain);
+                osc2.start(now);
+                osc2.stop(now + duration);
+
+                audioNodes.push({ osc, gain, osc2, gain2 });
+            });
+
+            // Sparkle high notes
+            for (let i = 0; i < 5; i++) {
+                const sparkleOsc = audioContext.createOscillator();
+                sparkleOsc.type = 'sine';
+                sparkleOsc.frequency.value = 1800 + Math.random() * 3000;
+                const sparkleGain = audioContext.createGain();
+                sparkleGain.gain.setValueAtTime(0, now + Math.random() * 2);
+                sparkleGain.gain.linearRampToValueAtTime(0.02, now + 2 + Math.random() * 2);
+                sparkleGain.gain.linearRampToValueAtTime(0, now + 3 + Math.random() * 2);
+                sparkleOsc.connect(sparkleGain);
+                sparkleGain.connect(masterGain);
+                sparkleOsc.start(now);
+                sparkleOsc.stop(now + 6);
+                audioNodes.push({ osc: sparkleOsc, gain: sparkleGain });
+            }
+        }
+
+        function playArpeggio() {
+            if (!audioContext || !soundEnabled) return;
+            const chord = chords[currentChordIndex % chords.length];
+            const now = audioContext.currentTime;
+            const noteDuration = 0.55;
+
+            chord.freqs.forEach((freq, idx) => {
+                setTimeout(() => {
+                    if (!audioContext || !soundEnabled) return;
+                    const osc = audioContext.createOscillator();
+                    osc.type = 'triangle';
+                    osc.frequency.value = freq * 2;
+                    const gain = audioContext.createGain();
+                    gain.gain.setValueAtTime(0, audioContext.currentTime);
+                    gain.gain.linearRampToValueAtTime(0.04, audioContext.currentTime + 0.05);
+                    gain.gain.linearRampToValueAtTime(0, audioContext.currentTime + noteDuration);
+                    osc.connect(gain);
+                    gain.connect(masterGain);
+                    osc.start(audioContext.currentTime);
+                    osc.stop(audioContext.currentTime + noteDuration);
+                }, idx * 250);
+            });
+        }
+
+        function toggleSound() {
+            const ctx = initAudio();
+            soundEnabled = !soundEnabled;
+            const btn = document.getElementById('soundButton');
+            btn.classList.toggle('active', soundEnabled);
+            btn.textContent = soundEnabled ? '♫' : '♪';
+
+            if (soundEnabled) {
+                if (ctx.state === 'suspended') ctx.resume();
+                masterGain.gain.linearRampToValueAtTime(0.7, ctx.currentTime + 1.5);
+                playChord();
+                if (!chordInterval) {
+                    chordInterval = setInterval(playChord, 4500);
+                }
+                if (!arpInterval) {
+                    arpInterval = setInterval(playArpeggio, 2250);
+                }
+            } else {
+                masterGain.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.5);
+                clearInterval(chordInterval);
+                clearInterval(arpInterval);
+                chordInterval = null;
+                arpInterval = null;
+            }
+        }
+
+        /* =========================================================
+           MOUSE / TOUCH TRACKING
+        ========================================================= */
+        let mouseX = 0,
+            mouseY = 0;
+        let targetMouseX = 0,
+            targetMouseY = 0;
+        let isDragging = false;
+        let lastTouchX = 0,
+            lastTouchY = 0;
+        let autoRotateSpeed = 0.0022;
+        let autoRotateActive = true;
+        let lastSparkleTime = 0;
+
+        const cursorEl = document.getElementById('cursor');
+
+        window.addEventListener('mousemove', (event) => {
+            targetMouseX = event.clientX / window.innerWidth - 0.5;
+            targetMouseY = event.clientY / window.innerHeight - 0.5;
+            autoRotateActive = false;
+            clearTimeout(window._autoRotateTimeout);
+            window._autoRotateTimeout = setTimeout(() => {
+                autoRotateActive = true;
+            }, 6000);
+
+            // Update cursor
+            if (cursorEl) {
+                cursorEl.classList.add('visible');
+                cursorEl.style.left = event.clientX + 'px';
+                cursorEl.style.top = event.clientY + 'px';
+            }
+
+            // Sparkle trail
+            const now = Date.now();
+            if (now - lastSparkleTime > 60) {
+                createSparkleTrail(event.clientX, event.clientY);
+                lastSparkleTime = now;
+            }
+        });
+
+        window.addEventListener('mouseleave', () => {
+            if (cursorEl) cursorEl.classList.remove('visible');
+        });
+
+        window.addEventListener('touchstart', (event) => {
+            if (event.touches.length > 0) {
+                lastTouchX = event.touches[0].clientX;
+                lastTouchY = event.touches[0].clientY;
+                isDragging = true;
+                autoRotateActive = false;
+            }
+        });
+
+        window.addEventListener('touchmove', (event) => {
+            if (event.touches.length > 0 && isDragging) {
+                const dx = event.touches[0].clientX - lastTouchX;
+                const dy = event.touches[0].clientY - lastTouchY;
+                targetMouseX = Math.max(-0.5, Math.min(0.5, targetMouseX + dx * 0.003));
+                targetMouseY = Math.max(-0.5, Math.min(0.5, targetMouseY + dy * 0.003));
+                lastTouchX = event.touches[0].clientX;
+                lastTouchY = event.touches[0].clientY;
+                event.preventDefault();
+            }
+        }, { passive: false });
+
+        window.addEventListener('touchend', () => {
+            isDragging = false;
+            clearTimeout(window._autoRotateTimeout);
+            window._autoRotateTimeout = setTimeout(() => {
+                autoRotateActive = true;
+            }, 6000);
+        });
+
+        /* =========================================================
+           STATE
+        ========================================================= */
+        let bloomProgress = 0;
+        let started = false;
+        let time = 0;
+        let messageShown = false;
+
+        /* =========================================================
+           START EXPERIENCE
+        ========================================================= */
+        document.getElementById('startButton').addEventListener('click', (event) => {
+            started = true;
+            document.getElementById('intro').classList.add('hidden');
+            initAudio();
+
+            setTimeout(() => {
+                document.getElementById('message').classList.add('visible');
+                messageShown = true;
+            }, 5000);
+
+            setTimeout(() => {
+                document.getElementById('hint').classList.add('hide');
+            }, 11000);
+
+            // Create some butterflies
+            for (let i = 0; i < 3; i++) {
+                setTimeout(() => createButterfly(), i * 3000);
+            }
+
+            // Start shooting stars
+            setTimeout(() => {
+                createShootingStar();
+                setInterval(() => {
+                    if (Math.random() < 0.5) createShootingStar();
+                }, 8000);
+            }, 6000);
+        });
+
+        /* =========================================================
+           CLICK / TAP -> HEART BURST
+        ========================================================= */
+        window.addEventListener('click', (event) => {
+            if (event.target.id === 'startButton' || event.target.id === 'soundButton') return;
+            if (!started) return;
+            createHeartExplosion(event.clientX, event.clientY);
+            pinkLight.intensity = 14;
+            goldLight.intensity = 8;
+            setTimeout(() => {
+                pinkLight.intensity = 6;
+                goldLight.intensity = 3.5;
+            }, 700);
+
+            // Cursor active effect
+            if (cursorEl) cursorEl.classList.add('active');
+            setTimeout(() => cursorEl.classList.remove('active'), 400);
+
+            if (soundEnabled && audioContext) {
+                const now = audioContext.currentTime;
+                const osc = audioContext.createOscillator();
+                osc.type = 'sine';
+                osc.frequency.value = 880 + Math.random() * 250;
+                const gain = audioContext.createGain();
+                gain.gain.setValueAtTime(0.1, now);
+                gain.gain.linearRampToValueAtTime(0, now + 0.5);
+                osc.connect(gain);
+                gain.connect(masterGain);
+                osc.start(now);
+                osc.stop(now + 0.6);
+
+                const osc2 = audioContext.createOscillator();
+                osc2.type = 'sine';
+                osc2.frequency.value = 1320 + Math.random() * 200;
+                const gain2 = audioContext.createGain();
+                gain2.gain.setValueAtTime(0.06, now + 0.05);
+                gain2.gain.linearRampToValueAtTime(0, now + 0.7);
+                osc2.connect(gain2);
+                gain2.connect(masterGain);
+                osc2.start(now + 0.05);
+                osc2.stop(now + 0.75);
+            }
+        });
+
+        window.addEventListener('touchstart', (event) => {
+            if (event.target.id === 'startButton' || event.target.id === 'soundButton') return;
+            if (!started) return;
+            if (event.touches.length > 0) {
+                createHeartExplosion(event.touches[0].clientX, event.touches[0].clientY);
+                pinkLight.intensity = 14;
+                goldLight.intensity = 8;
+                setTimeout(() => {
+                    pinkLight.intensity = 6;
+                    goldLight.intensity = 3.5;
+                }, 700);
+            }
+        });
+
+        /* =========================================================
+           SOUND BUTTON
+        ========================================================= */
+        document.getElementById('soundButton').addEventListener('click', (event) => {
+            event.stopPropagation();
+            toggleSound();
+        });
+
+        /* =========================================================
+           ANIMATION LOOP
+        ========================================================= */
+        function animate() {
+            requestAnimationFrame(animate);
+            time += 0.014;
+
+            mouseX += (targetMouseX - mouseX) * 0.045;
+            mouseY += (targetMouseY - mouseY) * 0.045;
+
+            if (started && bloomProgress < 1) {
+                bloomProgress = Math.min(bloomProgress + 0.0028, 1);
+            }
+
+            // Petals bloom animation
+            petals.forEach((item, index) => {
+                const delay = item.layer * 0.07;
+                const localProgress = THREE.MathUtils.clamp((bloomProgress - delay) / 0.72, 0, 1);
+                const smooth = localProgress * localProgress * (3 - 2 * localProgress);
+                item.mesh.rotation.x = THREE.MathUtils.lerp(item.closed, item.open, smooth);
+                item.mesh.rotation.z = Math.sin(time * 0.7 + index * 0.33) * 0.02 + Math.sin(time * 0.35 + index) *
+                    0.012;
+            });
+
+            // Flower rotation & floating
+            if (autoRotateActive) {
+                flower.rotation.y += autoRotateSpeed;
+            } else {
+                flower.rotation.y += autoRotateSpeed * 0.35;
+            }
+            flower.rotation.z = mouseX * 0.07;
+            flower.position.x = mouseX * 0.45;
+            flower.position.y = -0.5 - mouseY * 0.35 + Math.sin(time * 0.65) * 0.025;
+            flower.rotation.x = mouseY * 0.035;
+
+            // Core heartbeat
+            const heartbeat = 1 + Math.sin(time * 3.2) * 0.12;
+            core.scale.setScalar(heartbeat);
+            coreMaterial.emissiveIntensity = 0.6 + Math.sin(time * 3.2) * 0.3;
+            innerCore.scale.setScalar(1 + Math.sin(time * 4) * 0.22);
+            innerCoreMaterial.opacity = 0.8 + Math.sin(time * 4) * 0.18;
+
+            // Glow layers pulse
+            coreGroup.children.forEach((child, i) => {
+                if (child.material && child.material.blending === THREE.AdditiveBlending) {
+                    child.scale.setScalar(1 + i * 0.35 + Math.sin(time * 2 + i * 0.8) * 0.07);
+                    child.material.opacity = 0.12 + Math.sin(time * 2.5 + i * 0.6) * 0.05;
+                }
+            });
+
+            // Stamens subtle movement
+            stamenGroup.children.forEach((stamen, i) => {
+                if (!stamen.userData.basePos) {
+                    stamen.userData.basePos = stamen.position.clone();
+                }
+                stamen.position.y = stamen.userData.basePos.y + Math.sin(time * 1.7 + i * 0.45) * 0.04;
+            });
+
+            // Light pulse
+            pinkLight.intensity = 5.5 + Math.sin(time * 2.5) * 1.2 + Math.sin(time * 0.8) * 0.6;
+            goldLight.intensity = 3 + Math.sin(time * 1.8 + 0.5) * 0.8 + Math.sin(time * 0.6) * 0.4;
+            bottomGlow.intensity = 3 + Math.sin(time * 1.6) * 1;
+            pinkLight.position.y = 2.4 + Math.sin(time * 1) * 0.3;
+            pinkLight.position.x = Math.sin(time * 0.55) * 0.6;
+            goldLight.position.x = 1.5 + Math.cos(time * 0.7) * 0.8;
+            goldLight.position.y = 3.5 + Math.sin(time * 0.9) * 0.5;
+
+            // Particles
+            particles.rotation.y += 0.0004;
+            particles.rotation.x = mouseY * 0.08;
+            particleMaterial.opacity = 0.7 + Math.sin(time * 0.55) * 0.18;
+
+            // Fireflies
+            fireflies.forEach((firefly) => {
+                firefly.x += firefly.speedX;
+                firefly.y += firefly.speedY;
+                firefly.z += firefly.speedZ;
+
+                if (firefly.x > 6 || firefly.x < -6) firefly.speedX *= -1;
+                if (firefly.y > 6 || firefly.y < -1) firefly.speedY *= -1;
+                if (firefly.z > 6 || firefly.z < -6) firefly.speedZ *= -1;
+
+                firefly.mesh.position.set(firefly.x, firefly.y, firefly.z);
+                firefly.mesh.material.opacity =
+                    firefly.baseOpacity + Math.sin(time * 2.5 + firefly.phase) * 0.3;
+                const scale = 1 + Math.sin(time * 2.8 + firefly.phase) * 0.35;
+                firefly.mesh.scale.setScalar(scale);
+            });
+
+            // Falling petals
+            fallingPetals.forEach((item) => {
+                item.mesh.position.y -= item.fallSpeed;
+                item.mesh.position.x += Math.sin(time * item.swaySpeed + item.phase) * item.swayAmp * 0.003;
+                item.mesh.rotation.x += item.rotSpeedX;
+                item.mesh.rotation.y += item.rotSpeedY;
+                item.mesh.rotation.z += item.rotSpeedZ;
+
+                if (item.mesh.position.y < -2.5) {
+                    item.mesh.position.y = 6 + Math.random() * 3;
+                    item.mesh.position.x = (Math.random() - 0.5) * 10;
+                    item.mesh.position.z = (Math.random() - 0.5) * 8;
+                }
+            });
+
+            // Orbital rings
+            rings.forEach((ring, index) => {
+                ring.rotation.z += 0.0018 * (index + 1);
+                const s = 1 + Math.sin(time * 1.4 + index * 0.9) * 0.05;
+                ring.scale.setScalar(s);
+                ring.material.opacity = 0.28 + Math.sin(time * 1 + index) * 0.1;
+            });
+            goldenRing.rotation.z += 0.001;
+            goldenRing.scale.setScalar(1 + Math.sin(time * 0.8) * 0.06);
+            goldenRing.material.opacity = 0.18 + Math.sin(time * 1.2) * 0.07;
+
+            // Stem gentle sway
+            stemGroup.rotation.z = Math.sin(time * 0.5) * 0.018;
+            stemGroup.rotation.x = Math.cos(time * 0.4) * 0.012;
+
+            // Camera
+            camera.position.x = mouseX * 1.4;
+            camera.position.y = 2.6 - mouseY * 0.8;
+            camera.position.z = 9.5;
+            camera.lookAt(0, 0.58, 0);
+
+            // Render
+            composer.render();
+        }
+
+        /* =========================================================
+           RESIZE
+        ========================================================= */
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            composer.setSize(window.innerWidth, window.innerHeight);
+            bloomPass.resolution.set(window.innerWidth, window.innerHeight);
+        });
+
+        /* =========================================================
+           PERFORMANCE ADAPTATION
+        ========================================================= */
+        function checkPerformance() {
+            const isMobile = /Android|iPhone|iPad|iPod|webOS/i.test(navigator.userAgent);
+            const isSmallScreen = window.innerWidth < 768;
+
+            if (isMobile || isSmallScreen) {
+                if (particles.geometry.attributes.position.count > 1200) {
+                    const newPositions = particlePositions.slice(0, 1200 * 3);
+                    particles.geometry.setAttribute('position', new THREE.BufferAttribute(newPositions, 3));
+                    particles.geometry.setDrawRange(0, 1200);
+                }
+                bloomPass.strength = 0.5;
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+                fireflies.length = Math.min(fireflies.length, 25);
+                fallingPetals.length = Math.min(fallingPetals.length, 12);
+            }
+        }
+
+        checkPerformance();
+
+        /* =========================================================
+           START
+        ========================================================= */
+        animate();
+
+        console.log('🌸 إلى آلاء - تجربة تفاعلية فاخرة');
+        console.log('✨ حرك الماوس | انقر للقلوب | استمع للموسيقى');
+        console.log('🦋 فراشات ونجوم ساقطة وغبار ذهبي');
+    </script>
+</body>
+</html>

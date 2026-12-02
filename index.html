@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>آلاء ✦ عوالمها</title>
+    <meta name="description" content="ثلاثة عوالم صُنعت بحبٍ لآلاء">
+    <meta name="theme-color" content="#07010a">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --ink: #07010a;
+            --rose: #ff7eb3;
+            --champagne: #f3d5b5;
+            --petal: #ffc2d4;
+            --ocean: #66d9ef;
+            --cosmos: #d4a5ff;
+            --text: #fff6f9;
+            --muted: rgba(255, 246, 249, 0.62);
+            --font-display: 'Amiri', Georgia, serif;
+            --font-body: 'Tajawal', 'Segoe UI', Tahoma, sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html, body {
+            min-height: 100%;
+            min-height: 100dvh;
+            background: var(--ink);
+            color: var(--text);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            position: relative;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding:
+                max(28px, env(safe-area-inset-top))
+                max(16px, env(safe-area-inset-right))
+                max(28px, env(safe-area-inset-bottom))
+                max(16px, env(safe-area-inset-left));
+        }
+
+        #stars {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(ellipse 90% 70% at 50% 115%, rgba(232, 67, 147, 0.28) 0%, transparent 55%),
+                radial-gradient(ellipse 50% 40% at 15% 20%, rgba(102, 217, 239, 0.12) 0%, transparent 50%),
+                radial-gradient(ellipse 45% 35% at 85% 25%, rgba(212, 165, 255, 0.14) 0%, transparent 50%),
+                linear-gradient(180deg, #120518 0%, #07010a 45%, #0a0612 100%);
+        }
+
+        #stars::before,
+        #stars::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                radial-gradient(1.5px 1.5px at 12% 18%, rgba(255, 245, 230, 0.9) 0%, transparent 100%),
+                radial-gradient(1px 1px at 28% 42%, rgba(255, 194, 212, 0.8) 0%, transparent 100%),
+                radial-gradient(1.5px 1.5px at 47% 12%, rgba(255, 255, 255, 0.85) 0%, transparent 100%),
+                radial-gradient(1px 1px at 63% 55%, rgba(243, 213, 181, 0.75) 0%, transparent 100%),
+                radial-gradient(2px 2px at 78% 22%, rgba(255, 126, 179, 0.7) 0%, transparent 100%),
+                radial-gradient(1px 1px at 88% 68%, rgba(255, 255, 255, 0.7) 0%, transparent 100%),
+                radial-gradient(1.5px 1.5px at 35% 78%, rgba(102, 217, 239, 0.65) 0%, transparent 100%),
+                radial-gradient(1px 1px at 55% 88%, rgba(212, 165, 255, 0.7) 0%, transparent 100%);
+            animation: twinkle 7s ease-in-out infinite alternate;
+        }
+
+        #stars::after {
+            opacity: 0.45;
+            transform: scale(1.08);
+            animation-delay: -3.5s;
+            animation-duration: 9s;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.55; }
+            100% { opacity: 1; }
+        }
+
+        .petal {
+            position: fixed;
+            z-index: 1;
+            width: 14px;
+            height: 18px;
+            border-radius: 70% 0 70% 0;
+            background: linear-gradient(135deg, rgba(255, 194, 212, 0.85), rgba(232, 67, 147, 0.35));
+            pointer-events: none;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.85; }
+            90% { opacity: 0.7; }
+            100% { transform: translateY(110vh) rotate(420deg) translateX(40px); opacity: 0; }
+        }
+
+        .hero {
+            position: relative;
+            z-index: 2;
+            width: min(920px, 100%);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: clamp(12px, 4vh, 36px);
+            animation: rise 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        @keyframes rise {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .brand {
+            font-family: var(--font-display);
+            font-size: clamp(3.6rem, 15vw, 7.5rem);
+            font-weight: 700;
+            line-height: 0.95;
+            letter-spacing: 0.08em;
+            color: #fff5f8;
+            text-shadow:
+                0 0 18px rgba(255, 180, 210, 0.95),
+                0 0 48px rgba(255, 110, 170, 0.7),
+                0 0 90px rgba(232, 67, 147, 0.45);
+            margin-bottom: 14px;
+            animation: brandGlow 4.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes brandGlow {
+            from {
+                text-shadow:
+                    0 0 14px rgba(255, 180, 210, 0.85),
+                    0 0 36px rgba(255, 110, 170, 0.55),
+                    0 0 70px rgba(232, 67, 147, 0.35);
+            }
+            to {
+                text-shadow:
+                    0 0 22px rgba(255, 200, 220, 1),
+                    0 0 56px rgba(255, 120, 180, 0.85),
+                    0 0 110px rgba(232, 67, 147, 0.55);
+            }
+        }
+
+        .headline {
+            font-family: var(--font-display);
+            font-size: clamp(1.2rem, 3.4vw, 1.75rem);
+            font-style: italic;
+            color: var(--champagne);
+            letter-spacing: 0.05em;
+            margin-bottom: 12px;
+        }
+
+        .support {
+            max-width: 34ch;
+            font-size: clamp(0.92rem, 2.4vw, 1.05rem);
+            font-weight: 300;
+            line-height: 1.9;
+            color: var(--muted);
+            margin-bottom: clamp(28px, 5vh, 48px);
+        }
+
+        .portals {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            width: 100%;
+            max-width: 420px;
+        }
+
+        .portal {
+            position: relative;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 14px;
+            min-height: 72px;
+            padding: 16px 18px;
+            text-decoration: none;
+            color: var(--text);
+            border: 1px solid var(--portal-edge);
+            border-radius: 18px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03));
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            overflow: hidden;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            touch-action: manipulation;
+            text-align: right;
+        }
+
+        .portal::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 100% 0%, var(--portal-glow), transparent 55%);
+            opacity: 0.55;
+            pointer-events: none;
+        }
+
+        .portal:active {
+            transform: scale(0.98);
+        }
+
+        .portal:hover,
+        .portal:focus-visible {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3), 0 0 30px var(--portal-glow);
+            outline: none;
+        }
+
+        .portal-icon {
+            position: relative;
+            z-index: 1;
+            flex: 0 0 auto;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: 1.15rem;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--portal-edge);
+            filter: drop-shadow(0 0 10px var(--portal-accent));
+        }
+
+        .portal-copy {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 2px;
+            min-width: 0;
+        }
+
+        .portal-name {
+            font-family: var(--font-display);
+            font-size: clamp(1.15rem, 4vw, 1.4rem);
+            font-weight: 700;
+            letter-spacing: 0.03em;
+        }
+
+        .portal-hint {
+            font-size: 0.8rem;
+            font-weight: 300;
+            color: var(--muted);
+            letter-spacing: 0.06em;
+        }
+
+        .portal--lotus { --portal-accent: var(--rose); --portal-glow: rgba(255, 126, 179, 0.35); --portal-edge: rgba(255, 126, 179, 0.55); }
+        .portal--universe { --portal-accent: var(--cosmos); --portal-glow: rgba(212, 165, 255, 0.32); --portal-edge: rgba(212, 165, 255, 0.5); }
+        .portal--depths { --portal-accent: var(--ocean); --portal-glow: rgba(102, 217, 239, 0.3); --portal-edge: rgba(102, 217, 239, 0.5); }
+
+        .footer-note {
+            position: relative;
+            z-index: 2;
+            margin-top: clamp(28px, 5vh, 48px);
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: 0.95rem;
+            color: rgba(243, 213, 181, 0.55);
+            letter-spacing: 0.12em;
+        }
+
+        @media (min-width: 720px) {
+            body { justify-content: center; }
+
+            .portals {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                max-width: none;
+                gap: 16px;
+            }
+
+            .portal {
+                flex-direction: column;
+                justify-content: center;
+                text-align: center;
+                min-height: 148px;
+                padding: 26px 16px;
+                gap: 10px;
+            }
+
+            .portal-copy { align-items: center; }
+            .portal-icon { width: 48px; height: 48px; font-size: 1.35rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="stars" aria-hidden="true"></div>
+
+    <main class="hero">
+        <h1 class="brand">آلاء</h1>
+        <p class="headline">ثلاثة عوالم… صُنعت لكِ وحدكِ</p>
+        <p class="support">اختاري بابًا، وادخلي عالمًا كُتب باسمكِ على ضوء النجوم ورائحة الورد.</p>
+
+        <nav class="portals" aria-label="عوالم آلاء">
+            <a class="portal portal--lotus" href="lotus.html">
+                <span class="portal-icon" aria-hidden="true">♡</span>
+                <span class="portal-copy">
+                    <span class="portal-name">إلى آلاء</span>
+                    <span class="portal-hint">حديقة اللوتس</span>
+                </span>
+            </a>
+
+            <a class="portal portal--universe" href="universe.html">
+                <span class="portal-icon" aria-hidden="true">✦</span>
+                <span class="portal-copy">
+                    <span class="portal-name">كون آلاء</span>
+                    <span class="portal-hint">مجرّة القلب</span>
+                </span>
+            </a>
+
+            <a class="portal portal--depths" href="depths.html">
+                <span class="portal-icon" aria-hidden="true">✧</span>
+                <span class="portal-copy">
+                    <span class="portal-name">أعماق آلاء</span>
+                    <span class="portal-hint">نور المحيط</span>
+                </span>
+            </a>
+        </nav>
+    </main>
+
+    <p class="footer-note">صُنع بحب</p>
+
+    <script>
+        (function () {
+            const mobile = window.matchMedia('(max-width: 720px)').matches;
+            const count = mobile ? 6 : 12;
+            const frag = document.createDocumentFragment();
+            for (let i = 0; i < count; i++) {
+                const petal = document.createElement('span');
+                petal.className = 'petal';
+                petal.setAttribute('aria-hidden', 'true');
+                petal.style.left = Math.random() * 100 + 'vw';
+                petal.style.animationDuration = 9 + Math.random() * 12 + 's';
+                petal.style.animationDelay = Math.random() * -18 + 's';
+                petal.style.opacity = String(0.35 + Math.random() * 0.45);
+                petal.style.transform = 'scale(' + (0.55 + Math.random() * 0.7) + ')';
+                frag.appendChild(petal);
+            }
+            document.body.appendChild(frag);
+        })();
+    </script>
+</body>
+</html>
