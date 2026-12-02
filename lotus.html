@@ -496,11 +496,28 @@
                 0 10px 30px rgba(0, 0, 0, 0.35),
                 0 0 28px var(--home-soft),
                 inset 0 1px 0 rgba(255, 255, 255, 0.18);
-            transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+            transition:
+                opacity 0.9s ease,
+                transform 0.9s ease,
+                visibility 0.9s ease,
+                box-shadow 0.35s ease,
+                border-color 0.35s ease;
             cursor: pointer;
             touch-action: manipulation;
-            animation: homeFloat 3.6s ease-in-out infinite;
             overflow: hidden;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: translateX(-50%) translateY(18px);
+            animation: none;
+        }
+
+        #homeLink.ready {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transform: translateX(-50%) translateY(0);
+            animation: homeFloat 3.6s ease-in-out 0.9s infinite;
         }
 
         #homeLink::before {
@@ -736,7 +753,7 @@
 
 <body>
 
-    <a id="homeLink" href="index.html" aria-label="العودة للعوالم">
+    <a id="homeLink" href="index.html" aria-label="العودة للعوالم" aria-hidden="true" tabindex="-1">
         <span class="home-icon" aria-hidden="true">✦</span>
         <span class="home-label">العوالم</span>
         <span class="home-icon" aria-hidden="true">✦</span>
@@ -1572,6 +1589,12 @@ scene.add(ground);
             setTimeout(() => {
                 document.getElementById('message').classList.add('visible');
                 messageShown = true;
+                setTimeout(() => {
+                    const home = document.getElementById('homeLink');
+                    home.classList.add('ready');
+                    home.setAttribute('aria-hidden', 'false');
+                    home.removeAttribute('tabindex');
+                }, 2000);
             }, 5000);
 
             setTimeout(() => {
