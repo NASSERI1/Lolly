@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#100a1b">
+  <meta name="description" content="حديقة أمنيات هادئة لآلاء، تحت ضوء القمر وبين أزهار الليل.">
+  <title>حديقة الأمنيات ✧ لآلاء</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: dark; --ink:#100a1b; --rose:#ffbfd4; --gold:#ffe4ad; --lilac:#cdb7ff; --font:'Tajawal','Segoe UI',sans-serif; --display:'Amiri',Georgia,serif; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html,body { width:100%; min-height:100%; background:var(--ink); color:#fff8f5; font-family:var(--font); }
+    body { min-height:100svh; overflow:hidden; position:relative; isolation:isolate; }
+    #garden { position:fixed; inset:0; width:100%; height:100%; z-index:-1; }
+    .sky { position:fixed; inset:0; z-index:-2; overflow:hidden; background:radial-gradient(ellipse at 50% 70%,#462340 0%,#26172e 32%,#151020 67%,#0c0915 100%); }
+    .sky::before { content:''; position:absolute; width:min(76vw,760px); aspect-ratio:1; border-radius:50%; inset-inline-start:50%; top:2%; transform:translateX(50%); background:radial-gradient(circle,rgba(242,177,207,.12),rgba(187,150,211,.055) 45%,transparent 72%); }
+    .moon { position:absolute; width:clamp(110px,19vw,224px); aspect-ratio:1; left:50%; top:13%; transform:translateX(-50%); border-radius:50%; background:radial-gradient(circle at 35% 31%,#fffbed 0%,#fff0d1 31%,#eac9c0 67%,#bd91ae 100%); box-shadow:0 0 30px #fff0d19c,0 0 100px #f5bad25c,0 0 200px #dea3d524; animation:moon 7s ease-in-out infinite; }
+    .moon::after { content:''; position:absolute; inset:9%; border:1px solid #ffffff42; border-radius:50%; }
+    @keyframes moon { 50% { box-shadow:0 0 44px #fff0d1bd,0 0 125px #f5bad280,0 0 220px #dea3d540; } }
+    .horizon { position:absolute; inset-inline:0; bottom:0; height:43%; background:linear-gradient(0deg,#090b13 0%,#10101a 22%,#23152a99 72%,transparent); }
+    .horizon::before,.horizon::after { content:''; position:absolute; bottom:-3%; width:74vw; height:32%; border-radius:50% 50% 0 0; background:#0b0d16; filter:blur(1px); }
+    .horizon::before { left:-14%; transform:rotate(-4deg); }
+    .horizon::after { right:-18%; height:38%; background:#0c0c17; transform:rotate(5deg); }
+    .grain { position:fixed; inset:-50%; opacity:.1; pointer-events:none; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.34'/%3E%3C/svg%3E"); z-index:5; }
+    #homeLink {
+      --home-accent:#ffe4ad; --home-soft:rgba(255,228,173,.32);
+      position:fixed; z-index:35; left:50%; bottom:max(18px,env(safe-area-inset-bottom));
+      transform:translateX(-50%) translateY(18px); min-height:52px; padding:12px 28px;
+      display:inline-flex; align-items:center; justify-content:center; gap:12px;
+      border-radius:999px; border:1px solid rgba(255,228,173,.5);
+      background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.02)),rgba(16,10,27,.72);
+      color:#fff6e8; text-decoration:none; font-family:var(--display); font-size:1.05rem; font-weight:700; letter-spacing:.18em;
+      backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+      box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 28px var(--home-soft),inset 0 1px 0 rgba(255,255,255,.18);
+      transition:opacity .9s ease,transform .9s ease,visibility .9s ease,box-shadow .35s ease;
+      cursor:pointer; touch-action:manipulation; overflow:hidden;
+      opacity:0; visibility:hidden; pointer-events:none;
+    }
+    #homeLink.ready { opacity:1; visibility:visible; pointer-events:auto; transform:translateX(-50%) translateY(0); animation:homeFloat 3.6s ease-in-out .9s infinite; }
+    #homeLink::before { content:''; position:absolute; inset:-40%; background:radial-gradient(circle,rgba(255,228,173,.28),transparent 58%); opacity:.7; pointer-events:none; animation:homeAura 4.5s ease-in-out infinite alternate; }
+    #homeLink .home-label,#homeLink .home-icon { position:relative; z-index:1; }
+    #homeLink .home-icon { font-size:.78rem; color:var(--home-accent); text-shadow:0 0 12px var(--home-soft); }
+    #homeLink:hover,#homeLink:focus-visible { animation:none; transform:translateX(-50%) translateY(-3px) scale(1.03); border-color:rgba(255,240,210,.95); outline:none; color:#fff; }
+    @keyframes homeFloat { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(-5px)} }
+    @keyframes homeAura { from{opacity:.45;transform:scale(.92)} to{opacity:.85;transform:scale(1.08)} }
+    .intro { position:absolute; z-index:2; top:clamp(42px,10vh,95px); left:50%; width:min(92vw,700px); transform:translateX(-50%); text-align:center; animation:appear 1.3s both; }
+    @keyframes appear { from { opacity:0; translate:0 14px; } to { opacity:1; translate:0 0; } }
+    .eyebrow { color:#f3d8d1b5; font-size:.75rem; letter-spacing:.24em; }
+    h1 { margin-top:7px; color:#fff4ea; font-family:var(--display); font-size:clamp(3rem,9vw,6rem); font-weight:400; line-height:1.2; text-shadow:0 0 24px #f5c6d170,0 0 75px #efa9cd45; }
+    .sub { margin-top:4px; color:#fff0e7c2; font-family:var(--display); font-size:clamp(1.12rem,3vw,1.55rem); }
+    .hint { margin-top:23px; color:#fff7f3a8; font-size:.93rem; font-weight:300; }
+    .hint span { color:#ffe3bc; }
+    .garden-label { position:absolute; z-index:4; left:50%; bottom:max(88px,calc(72px + env(safe-area-inset-bottom))); transform:translateX(-50%); width:max-content; max-width:88vw; padding:12px 23px; border:1px solid #f7d9cf42; border-radius:999px; background:linear-gradient(135deg,#fff1e817,#dcb1e214); box-shadow:0 12px 45px #0005,inset 0 1px #ffffff20; color:#fff7f2db; text-align:center; font-family:var(--display); font-size:clamp(1rem,3vw,1.35rem); backdrop-filter:blur(12px); transition:opacity .5s,transform .5s; }
+    .garden-label.changed { animation:label-in .55s both; }
+    @keyframes label-in { from {opacity:.15;transform:translate(-50%,9px)} to {opacity:1;transform:translate(-50%,0)} }
+    .firefly { position:absolute; width:4px;height:4px;border-radius:50%; background:#ffefc0; box-shadow:0 0 12px 3px #ffdda76b; animation:float var(--duration) ease-in-out var(--delay) infinite alternate; }
+    @keyframes float { from {transform:translate3d(0,0,0);opacity:.15} to {transform:translate3d(var(--x),var(--y),0);opacity:.9} }
+    .petal { position:fixed; z-index:3; top:-10vh; border-radius:100% 0 100% 0; background:linear-gradient(135deg,#ffe2ec,#e881a79c); box-shadow:0 0 10px #f6aaca4d; animation:fall var(--duration) linear var(--delay) infinite; pointer-events:none; }
+    @keyframes fall { 0% {transform:translate3d(0,-4vh,0) rotate(0);opacity:0} 12% {opacity:.68} 88% {opacity:.5} 100% {transform:translate3d(var(--drift),110vh,0) rotate(510deg);opacity:0} }
+    .flower { position:absolute; z-index:2; bottom:11%; width:clamp(70px,15vw,155px); aspect-ratio:1; transform-origin:50% 100%; animation:sway var(--sway) ease-in-out infinite alternate; filter:drop-shadow(0 0 20px #e97db65c); }
+    .flower.one { left:9%; --sway:6s; --rotation:-12deg; }
+    .flower.two { left:23%; bottom:7%; width:clamp(90px,19vw,205px); --sway:7.2s; --rotation:8deg; }
+    .flower.three { right:8%; bottom:9%; width:clamp(80px,17vw,180px); --sway:6.4s; --rotation:12deg; }
+    .flower.four { right:24%; bottom:6%; width:clamp(60px,13vw,130px); --sway:5.7s; --rotation:-8deg; }
+    @keyframes sway { to { transform:rotate(var(--rotation)) translateY(-5px); } }
+    .stem { position:absolute; bottom:-17vh; left:50%; width:2px; height:25vh; background:linear-gradient(#65aa8275,#588c6a00); }
+    .petals { position:absolute; inset:0; animation:bloom 5s ease-in-out infinite alternate; }
+    @keyframes bloom { to { transform:scale(1.055) rotate(3deg); } }
+    .petal-flower { position:absolute; left:50%; top:50%; width:36%; height:48%; transform-origin:50% 92%; border-radius:50% 50% 42% 42%; background:radial-gradient(ellipse at 50% 78%,#fff4d8 0%,#ffd9b6 18%,#f49abe 52%,#c762a9 100%); box-shadow:inset 0 -9px 14px #742c7040,0 0 13px #ffc1d136; }
+    .petal-flower:nth-child(1) { transform:translate(-50%,-92%) rotate(0deg); }
+    .petal-flower:nth-child(2) { transform:translate(-50%,-92%) rotate(60deg); }
+    .petal-flower:nth-child(3) { transform:translate(-50%,-92%) rotate(120deg); }
+    .petal-flower:nth-child(4) { transform:translate(-50%,-92%) rotate(180deg); }
+    .petal-flower:nth-child(5) { transform:translate(-50%,-92%) rotate(240deg); }
+    .petal-flower:nth-child(6) { transform:translate(-50%,-92%) rotate(300deg); }
+    .flower-center { position:absolute; left:50%;top:50%;width:19%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff4cb,#f5c463 55%,#bb804b);box-shadow:0 0 17px #ffe5a99c; }
+    .flower-mini { transform:scale(.66); opacity:.8; }
+    .flower-mini .petal-flower { background:radial-gradient(ellipse at 50% 78%,#effff4 0%,#c9e9ca 20%,#83c299 60%,#4d8876 100%); }
+    .flower-mini .flower-center { background:radial-gradient(circle at 35% 30%,#fff9df,#dabd75 60%,#987f50); }
+    @media(max-width:620px) { .hint {max-width:30ch;margin-inline:auto;line-height:1.7}.flower.one{left:-4%}.flower.two{left:10%;bottom:8%}.flower.three{right:-3%}.flower.four{right:12%;bottom:7%}.garden-label{bottom:max(86px,calc(70px + env(safe-area-inset-bottom)))}.moon{top:19%}.intro{top:8vh}.petal{opacity:.62} }
+    @media(max-height:650px) and (min-width:621px) { .intro{top:5vh} .moon{top:12%;width:130px}.flower{bottom:5%}.garden-label{bottom:78px}.hint{margin-top:10px} }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after {animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important} }
+  </style>
+</head>
+<body>
+  <div class="sky" aria-hidden="true"><div class="moon"></div><div class="horizon"></div></div>
+  <canvas id="garden" aria-hidden="true"></canvas>
+
+  <div class="flower one" aria-hidden="true">
+    <span class="stem"></span>
+    <div class="petals">
+      <i class="petal-flower"></i><i class="petal-flower"></i><i class="petal-flower"></i>
+      <i class="petal-flower"></i><i class="petal-flower"></i><i class="petal-flower"></i>
+      <span class="flower-center"></span>
+    </div>
+  </div>
+  <div class="flower two" aria-hidden="true">
+    <span class="stem"></span>
+    <div class="petals">
+      <i class="petal-flower"></i><i class="petal-flower"></i><i class="petal-flower"></i>
+      <i class="petal-flower"></i><i class="petal-flower"></i><i class="petal-flower"></i>
+      <span class="flower-center"></span>
+    </div>
+  </div>
+  <div class="flower three flower-mini" aria-hidden="true">
+    <span class="stem"></span>
+    <div class="petals">
+      <i class="petal-flower"></i><i class="petal-flower"></i><i class="petal-flower"></i>
+      <i class="petal-flower"></i><i class="petal-flower"></i><i class="petal-flower"></i>
+      <span class="flower-center"></span>
+    </div>
+  </div>
+  <div class="flower four" aria-hidden="true">
+    <span class="stem"></span>
+    <div class="petals">
+      <i class="petal-flower"></i><i class="petal-flower"></i><i class="petal-flower"></i>
+      <i class="petal-flower"></i><i class="petal-flower"></i><i class="petal-flower"></i>
+      <span class="flower-center"></span>
+    </div>
+  </div>
+
+  <main class="intro">
+    <p class="eyebrow">مَساحة هادئة لكِ وحدكِ</p>
+    <h1>حديقة الأمنيات</h1>
+    <p class="sub">ليلةٌ من نورٍ… وزهرةٌ تحمل أمنية</p>
+    <p class="hint">المسي سماء الحديقة، ودعي أمنية صغيرة <span>تُضيء</span></p>
+  </main>
+  <div class="garden-label" id="gardenLabel" role="status" aria-live="polite">كل أمنية جميلة تبدأ بنورٍ صغير</div>
+  <a id="homeLink" href="index.html" aria-label="العودة لكل العوالم">
+    <span class="home-label">العوالم</span>
+    <span class="home-icon" aria-hidden="true">✦</span>
+  </a>
+  <div class="grain" aria-hidden="true"></div>
+  <script>
+    (() => {
+      const canvas = document.getElementById('garden');
+      const ctx = canvas.getContext('2d');
+      const label = document.getElementById('gardenLabel');
+      const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let width = 0, height = 0, dpr = 1, stars = [], wishes = [], frame = 0;
+      const messages = ['أتمنى لقلبكِ فرحاً لا ينتهي','ليزهر كل يومٍ لكِ بشيء جميل','أمنية صغيرة… وعالمٌ من المحبة','ليظل النور قريباً منكِ دائماً','كل ما هو جميل يشبه روحكِ','لترافقكِ الطمأنينة أينما ذهبتِ'];
+      function resize() {
+        dpr = Math.min(devicePixelRatio || 1, 1.6); width = innerWidth; height = innerHeight;
+        canvas.width = Math.floor(width*dpr); canvas.height = Math.floor(height*dpr);
+        canvas.style.width = width+'px'; canvas.style.height = height+'px'; ctx.setTransform(dpr,0,0,dpr,0,0);
+        stars = Array.from({length:Math.min(150,Math.floor(width*height/9500))},()=>({x:Math.random()*width,y:Math.random()*height*.73,r:Math.random()*1.35+.35,a:Math.random()*.65+.15,p:Math.random()*7}));
+      }
+      function fireflies() {
+        const fragment = document.createDocumentFragment();
+        for(let i=0;i<20;i++){const dot=document.createElement('i');dot.className='firefly';dot.setAttribute('aria-hidden','true');dot.style.left=Math.random()*100+'%';dot.style.top=(25+Math.random()*65)+'%';dot.style.setProperty('--duration',(3+Math.random()*5)+'s');dot.style.setProperty('--delay',(-Math.random()*7)+'s');dot.style.setProperty('--x',(Math.random()*60-30)+'px');dot.style.setProperty('--y',(Math.random()*60-30)+'px');fragment.appendChild(dot)}
+        document.body.appendChild(fragment);
+      }
+      function petals() {
+        if(reduceMotion) return;
+        const fragment=document.createDocumentFragment();
+        for(let i=0;i<13;i++){const p=document.createElement('i');p.className='petal';p.setAttribute('aria-hidden','true');const size=5+Math.random()*10;p.style.width=size+'px';p.style.height=(size*1.25)+'px';p.style.left=Math.random()*100+'vw';p.style.setProperty('--duration',(12+Math.random()*17)+'s');p.style.setProperty('--delay',(-Math.random()*25)+'s');p.style.setProperty('--drift',(Math.random()*34-17)+'vw');fragment.appendChild(p)}
+        document.body.appendChild(fragment);
+      }
+      function burst(x,y) {
+        wishes.push({x,y,life:0,seed:Math.random()*Math.PI*2});
+        if(wishes.length>9) wishes.shift();
+        label.textContent=messages[Math.floor(Math.random()*messages.length)];
+        label.classList.remove('changed'); void label.offsetWidth; label.classList.add('changed');
+      }
+      function draw() {
+        frame++;ctx.clearRect(0,0,width,height);
+        for(const s of stars){const twinkle=reduceMotion?s.a:s.a*(.72+.28*Math.sin(frame*.018+s.p));ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle=`rgba(255,238,215,${twinkle})`;ctx.fill();}
+        wishes=wishes.filter(w=>w.life<100);
+        for(const w of wishes){w.life++;const progress=w.life/100;const radius=8+progress*88;const alpha=Math.sin(progress*Math.PI)*(1-progress*.48);
+          ctx.beginPath();ctx.arc(w.x,w.y,radius,0,Math.PI*2);ctx.strokeStyle=`rgba(255,222,175,${alpha*.55})`;ctx.lineWidth=1.2;ctx.stroke();
+          for(let i=0;i<13;i++){const angle=i*Math.PI*2/13+w.seed+frame*.003;const r=radius*(.7+.3*Math.sin(frame*.035+i));const x=w.x+Math.cos(angle)*r,y=w.y+Math.sin(angle)*r;ctx.beginPath();ctx.arc(x,y,1.2+(1-progress),0,Math.PI*2);ctx.fillStyle=`rgba(255,226,186,${alpha})`;ctx.shadowBlur=12;ctx.shadowColor='#ffe1a7';ctx.fill();}ctx.shadowBlur=0;
+        }
+        if(!reduceMotion) requestAnimationFrame(draw);
+      }
+      canvas.addEventListener('pointerdown',e=>burst(e.clientX,e.clientY));
+      canvas.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();burst(width/2,height/2)}});
+      canvas.tabIndex=0;canvas.setAttribute('role','button');canvas.setAttribute('aria-label','المسي هنا لإطلاق أمنية مضيئة');
+      addEventListener('resize',resize,{passive:true});resize();fireflies();petals();draw();
+      setTimeout(() => document.getElementById('homeLink')?.classList.add('ready'), 2800);
+    })();
+  </script>
+</body>
+</html>

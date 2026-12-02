@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>آلاء ✦ عوالمها</title>
-    <meta name="description" content="ثلاثة عوالم لآلاء">
+    <meta name="description" content="خمسة عوالم لآلاء">
     <meta name="theme-color" content="#07010a">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,6 +19,8 @@
             --petal: #ffc2d4;
             --ocean: #66d9ef;
             --cosmos: #d4a5ff;
+            --garden: #ffe4ad;
+            --heart: #ff6b9d;
             --text: #fff6f9;
             --muted: rgba(255, 246, 249, 0.62);
             --font-display: 'Amiri', Georgia, serif;
@@ -113,12 +115,12 @@
         .hero {
             position: relative;
             z-index: 2;
-            width: min(920px, 100%);
+            width: min(1160px, 100%);
             text-align: center;
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding-top: clamp(12px, 4vh, 36px);
+            padding: clamp(12px, 4vh, 36px) 0 18px;
             animation: rise 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
 
@@ -129,7 +131,7 @@
 
         .brand {
             font-family: var(--font-display);
-            font-size: clamp(3.6rem, 15vw, 7.5rem);
+            font-size: clamp(4.2rem, 15vw, 8.5rem);
             font-weight: 700;
             line-height: 0.95;
             letter-spacing: 0.08em;
@@ -159,7 +161,7 @@
 
         .headline {
             font-family: var(--font-display);
-            font-size: clamp(1.2rem, 3.4vw, 1.75rem);
+            font-size: clamp(1.45rem, 3.8vw, 2.1rem);
             font-style: italic;
             color: var(--champagne);
             letter-spacing: 0.05em;
@@ -167,7 +169,7 @@
         }
 
         .support {
-            max-width: 34ch;
+            max-width: 38ch;
             font-size: clamp(0.92rem, 2.4vw, 1.05rem);
             font-weight: 300;
             line-height: 1.9;
@@ -180,8 +182,28 @@
             grid-template-columns: 1fr;
             gap: 12px;
             width: 100%;
-            max-width: 420px;
+            max-width: 1000px;
+            margin-inline: auto;
         }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            color: rgba(255, 220, 235, 0.72);
+            font-size: 0.76rem;
+            letter-spacing: 0.18em;
+        }
+
+        .eyebrow::before, .eyebrow::after {
+            content: '';
+            width: 25px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 194, 212, 0.8));
+        }
+
+        .eyebrow::after { transform: rotate(180deg); }
 
         .portal {
             position: relative;
@@ -189,19 +211,19 @@
             flex-direction: row;
             align-items: center;
             justify-content: flex-start;
-            gap: 14px;
-            min-height: 72px;
-            padding: 16px 18px;
+            gap: 16px;
+            min-height: 114px;
+            padding: 20px 22px;
             text-decoration: none;
             color: var(--text);
             border: 1px solid var(--portal-edge);
-            border-radius: 18px;
+            border-radius: 22px;
             background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03));
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
             overflow: hidden;
             transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.1);
             touch-action: manipulation;
             text-align: right;
         }
@@ -210,8 +232,17 @@
             content: '';
             position: absolute;
             inset: 0;
-            background: radial-gradient(circle at 100% 0%, var(--portal-glow), transparent 55%);
-            opacity: 0.55;
+            background: radial-gradient(ellipse at 100% 0%, var(--portal-glow), transparent 62%);
+            opacity: 0.72;
+            pointer-events: none;
+        }
+
+        .portal::after {
+            content: '';
+            position: absolute;
+            inset: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.055);
+            border-radius: 15px;
             pointer-events: none;
         }
 
@@ -221,22 +252,38 @@
 
         .portal:hover,
         .portal:focus-visible {
-            transform: translateY(-3px);
-            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3), 0 0 30px var(--portal-glow);
-            outline: none;
+            transform: translateY(-7px);
+            box-shadow: 0 24px 52px rgba(0, 0, 0, 0.35), 0 0 34px var(--portal-glow);
+            outline: 2px solid var(--portal-accent);
+            outline-offset: 4px;
         }
+
+        .portal-mark {
+            position: absolute;
+            inset-inline-end: 20px;
+            bottom: 0;
+            color: var(--portal-accent);
+            opacity: 0.11;
+            font-family: var(--font-display);
+            font-size: 7rem;
+            line-height: 0.9;
+            pointer-events: none;
+            transition: transform 0.5s ease, opacity 0.5s ease;
+        }
+
+        .portal:hover .portal-mark { transform: translateY(-8px) rotate(-8deg); opacity: 0.19; }
 
         .portal-icon {
             position: relative;
             z-index: 1;
             flex: 0 0 auto;
-            width: 42px;
-            height: 42px;
+            width: 52px;
+            height: 52px;
             border-radius: 50%;
             display: grid;
             place-items: center;
-            font-size: 1.15rem;
-            background: rgba(255, 255, 255, 0.06);
+            font-size: 1.4rem;
+            background: linear-gradient(145deg, var(--portal-glow), rgba(255, 255, 255, 0.04));
             border: 1px solid var(--portal-edge);
             filter: drop-shadow(0 0 10px var(--portal-accent));
         }
@@ -253,21 +300,43 @@
 
         .portal-name {
             font-family: var(--font-display);
-            font-size: clamp(1.15rem, 4vw, 1.4rem);
+            font-size: clamp(1.3rem, 4vw, 1.65rem);
             font-weight: 700;
             letter-spacing: 0.03em;
         }
 
         .portal-hint {
-            font-size: 0.8rem;
+            font-size: 0.9rem;
             font-weight: 300;
             color: var(--muted);
             letter-spacing: 0.06em;
         }
 
+        .portal-enter {
+            position: absolute;
+            z-index: 1;
+            inset-inline-start: 23px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--portal-accent);
+            font-size: 1.3rem;
+            transition: transform 0.3s ease;
+        }
+
+        .portal:hover .portal-enter { transform: translate(-4px, -50%); }
+
+        .signature {
+            margin-top: clamp(26px, 5vh, 44px);
+            color: rgba(255, 246, 249, 0.43);
+            font-family: var(--font-display);
+            font-size: 1.05rem;
+        }
+
         .portal--lotus { --portal-accent: var(--rose); --portal-glow: rgba(255, 126, 179, 0.35); --portal-edge: rgba(255, 126, 179, 0.55); }
         .portal--universe { --portal-accent: var(--cosmos); --portal-glow: rgba(212, 165, 255, 0.32); --portal-edge: rgba(212, 165, 255, 0.5); }
         .portal--depths { --portal-accent: var(--ocean); --portal-glow: rgba(102, 217, 239, 0.3); --portal-edge: rgba(102, 217, 239, 0.5); }
+        .portal--garden { --portal-accent: var(--garden); --portal-glow: rgba(255, 228, 173, 0.28); --portal-edge: rgba(255, 228, 173, 0.52); }
+        .portal--heart { --portal-accent: var(--heart); --portal-glow: rgba(255, 107, 157, 0.34); --portal-edge: rgba(255, 107, 157, 0.55); }
 
         @media (max-width: 719px) {
             .portal {
@@ -282,23 +351,35 @@
             body { justify-content: center; }
 
             .portals {
-                grid-template-columns: repeat(3, minmax(0, 1fr));
-                max-width: none;
-                gap: 16px;
+                grid-template-columns: repeat(6, minmax(0, 1fr));
+                max-width: 1080px;
+                gap: 18px;
             }
 
             .portal {
+                grid-column: span 2;
                 flex-direction: column;
                 justify-content: center;
                 text-align: center;
-                min-height: 148px;
-                padding: 26px 16px;
-                gap: 10px;
+                min-height: 228px;
+                padding: 28px 20px;
+                gap: 14px;
+                align-items: center;
+                border-radius: 26px;
             }
 
+            .portal:nth-child(4) { grid-column: 2 / span 2; }
+            .portal:nth-child(5) { grid-column: 4 / span 2; }
+
             .portal-copy { align-items: center; }
-            .portal-icon { width: 48px; height: 48px; font-size: 1.35rem; }
+            .portal-icon { width: 50px; height: 50px; font-size: 1.4rem; }
+            .portal-mark { font-size: 8.5rem; inset-inline-end: 20px; }
+            .portal-enter { top: auto; bottom: 20px; inset-inline-start: auto; }
+            .portal:hover .portal-enter { transform: translateY(3px); }
         }
+
+        @media (min-width: 720px) { .hero { padding-top: 0; } }
+        @media (max-width: 420px) { .portal { min-height: 102px; } }
 
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after {
@@ -312,35 +393,63 @@
     <div id="stars" aria-hidden="true"></div>
 
     <main class="hero">
+        <p class="eyebrow">حكاية صُنعت بمحبة</p>
         <h1 class="brand">آلاء</h1>
-        <p class="headline">ثلاثة عوالم… لكِ يا آلاء</p>
-        <p class="support">اختاري عالمًا من الثلاثة. كل واحد فيه شيء بسيط من قلبي إليكِ.</p>
+        <p class="headline">خمسة عوالم… لكِ يا آلاء</p>
+        <p class="support">اختاري عالمًا من الخمسة. كل واحد فيه شيء بسيط من قلبي إليكِ.</p>
 
         <nav class="portals" aria-label="عوالم آلاء">
             <a class="portal portal--lotus" href="lotus.html">
+                <span class="portal-mark" aria-hidden="true">❀</span>
                 <span class="portal-icon" aria-hidden="true">♡</span>
                 <span class="portal-copy">
                     <span class="portal-name">إلى آلاء</span>
                     <span class="portal-hint">زهرة اللوتس</span>
                 </span>
+                <span class="portal-enter" aria-hidden="true">←</span>
             </a>
 
             <a class="portal portal--universe" href="universe.html">
+                <span class="portal-mark" aria-hidden="true">✦</span>
                 <span class="portal-icon" aria-hidden="true">✦</span>
                 <span class="portal-copy">
                     <span class="portal-name">كون آلاء</span>
                     <span class="portal-hint">السماء والنجوم</span>
                 </span>
+                <span class="portal-enter" aria-hidden="true">←</span>
             </a>
 
             <a class="portal portal--depths" href="depths.html">
+                <span class="portal-mark" aria-hidden="true">≈</span>
                 <span class="portal-icon" aria-hidden="true">✧</span>
                 <span class="portal-copy">
                     <span class="portal-name">محيط آلاء</span>
                     <span class="portal-hint">هدوء البحر</span>
                 </span>
+                <span class="portal-enter" aria-hidden="true">←</span>
+            </a>
+
+            <a class="portal portal--garden" href="garden.html">
+                <span class="portal-mark" aria-hidden="true">✿</span>
+                <span class="portal-icon" aria-hidden="true">❀</span>
+                <span class="portal-copy">
+                    <span class="portal-name">حديقة الأمنيات</span>
+                    <span class="portal-hint">قمرٌ وزهرةٌ وأمنية</span>
+                </span>
+                <span class="portal-enter" aria-hidden="true">←</span>
+            </a>
+
+            <a class="portal portal--heart" href="heart.html">
+                <span class="portal-mark" aria-hidden="true">♥</span>
+                <span class="portal-icon" aria-hidden="true">♥</span>
+                <span class="portal-copy">
+                    <span class="portal-name">قلب آلاء</span>
+                    <span class="portal-hint">نبضٌ متوهّج</span>
+                </span>
+                <span class="portal-enter" aria-hidden="true">←</span>
             </a>
         </nav>
+        <p class="signature">اختاري بابكِ… والباقي حكاية ♡</p>
     </main>
 
 
