@@ -355,19 +355,32 @@
         camera.position.set(0, 0.5, camZ);
         camera.lookAt(0, 0, 0);
 
-        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
+        const renderer = new THREE.WebGLRenderer({
+            antialias: !isMobile,
+            alpha: false,
+            powerPreference: isMobile ? 'low-power' : 'high-performance'
+        });
         renderer.setSize(window.innerWidth, window.innerHeight);
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.setPixelRatio(isMobile ? 1 : Math.min(window.devicePixelRatio, 2));
         renderer.outputColorSpace = THREE.SRGBColorSpace;
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1.1;
+        renderer.toneMappingExposure = isMobile ? 1.05 : 1.1;
         document.body.appendChild(renderer.domElement);
 
-        const composer = new EffectComposer(renderer);
-        composer.addPass(new RenderPass(scene, camera));
-        const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.8, 0.6, 0.08);
-        composer.addPass(bloomPass);
-        composer.addPass(new OutputPass());
+        let composer = null;
+        let bloomPass = null;
+        if (!isMobile) {
+            composer = new EffectComposer(renderer);
+            composer.addPass(new RenderPass(scene, camera));
+            bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.8, 0.6, 0.08);
+            composer.addPass(bloomPass);
+            composer.addPass(new OutputPass());
+        }
+
+        function renderFrame() {
+            if (composer) composer.render();
+            else renderer.render(scene, camera);
+        }
 
         // ========== LIGHTING ==========
         const ambient = new THREE.AmbientLight(0x1a4a6e, 0.5);
@@ -382,7 +395,7 @@
         scene.add(secondaryLight);
 
         // ========== HEART PARTICLES (underwater heart) ==========
-        const heartParticlesCount = 2000;
+        const heartParticlesCount = isMobile ? 500 : 2000;
         const heartPositions = new Float32Array(heartParticlesCount * 3);
         const heartTargetPositions = new Float32Array(heartParticlesCount * 3);
         const heartColors = new Float32Array(heartParticlesCount * 3);
@@ -503,7 +516,7 @@
 
             // Tentacles (lines)
             const tentaclesGroup = new THREE.Group();
-            const tentacleCount = 8;
+            const tentacleCount = isMobile ? 4 : 8;
             const tentacleLength = 2.5;
             for (let i = 0; i < tentacleCount; i++) {
                 const angle = (i / tentacleCount) * Math.PI * 2;
@@ -549,7 +562,10 @@
 
         const jellyfishList = [];
         const jellyfishColors = [0x66e0ff, 0xaa88ff, 0xff88cc, 0x88ffcc];
-        const jellyfishPositions = [
+        const jellyfishPositions = isMobile ? [
+            [-2.5, 0.5, -1],
+            [2.8, -0.3, -0.5],
+        ] : [
             [-2.5, 0.5, -1],
             [2.8, -0.3, -0.5],
             [-1.8, -1.2, 1.5],
@@ -570,7 +586,7 @@
         }
 
         // ========== BUBBLES / PLANKTON PARTICLES ==========
-        const bubbleCount = 400;
+        const bubbleCount = isMobile ? 50 : 400;
         const bubblePositions = new Float32Array(bubbleCount * 3);
         const bubbleSizes = new Float32Array(bubbleCount);
         for (let i = 0; i < bubbleCount; i++) {
@@ -594,7 +610,7 @@
         scene.add(bubbles);
 
         // ========== BACKGROUND STARS (distant particles) ==========
-        const bgCount = 800;
+        const bgCount = isMobile ? 100 : 800;
         const bgPositions = new Float32Array(bgCount * 3);
         for (let i = 0; i < bgCount; i++) {
             const radius = 15 + Math.random() * 20;
@@ -651,7 +667,7 @@
         });
 
         function createDOMHearts(x, y) {
-            for (let i = 0; i < 70; i++) {
+            for (let i = 0; i < (isMobile ? 14 : 70); i++) {
                 const heart = document.createElement('div');
                 heart.className = 'heart-particle';
                 heart.innerHTML = '♥';
@@ -685,28 +701,35 @@
         
 
         // ========== ANIMATION ==========
+        let frame = 0;
+        let heartSettled = false;
         function animate() {
             requestAnimationFrame(animate);
-            time += 0.016;
+            frame++;
+            if (isMobile && frame % 2 === 1) return;
+            time += isMobile ? 0.028 : 0.016;
 
             mouseX += (targetMouseX - mouseX) * 0.04;
             mouseY += (targetMouseY - mouseY) * 0.04;
 
             if (started && progress < 1) {
-                progress = Math.min(progress + 0.003, 1);
+                progress = Math.min(progress + (isMobile ? 0.006 : 0.003), 1);
             }
             const eased = progress * progress * (3 - 2 * progress);
 
-            // Update heart particles
-            const positions = heartGeometry.attributes.position.array;
-            const targets = heartTargetPositions;
-            const initial = heartPositions;
-            for (let i = 0; i < heartParticlesCount; i++) {
-                positions[i*3] = initial[i*3] * (1 - eased) + targets[i*3] * eased;
-                positions[i*3+1] = initial[i*3+1] * (1 - eased) + targets[i*3+1] * eased;
-                positions[i*3+2] = initial[i*3+2] * (1 - eased) + targets[i*3+2] * eased;
+            // Update heart particles only while forming
+            if (!heartSettled) {
+                const positions = heartGeometry.attributes.position.array;
+                const targets = heartTargetPositions;
+                const initial = heartPositions;
+                for (let i = 0; i < heartParticlesCount; i++) {
+                    positions[i*3] = initial[i*3] * (1 - eased) + targets[i*3] * eased;
+                    positions[i*3+1] = initial[i*3+1] * (1 - eased) + targets[i*3+1] * eased;
+                    positions[i*3+2] = initial[i*3+2] * (1 - eased) + targets[i*3+2] * eased;
+                }
+                heartGeometry.attributes.position.needsUpdate = true;
+                if (progress >= 1) heartSettled = true;
             }
-            heartGeometry.attributes.position.needsUpdate = true;
             heartMaterial.uniforms.uTime.value = time;
             heartMaterial.uniforms.uProgress.value = eased;
             heartMaterial.uniforms.uPixelRatio.value = renderer.getPixelRatio();
@@ -758,7 +781,7 @@
             camera.position.z = camZ;
             camera.lookAt(heartPoints.position.x, heartPoints.position.y + 0.1, 0);
 
-            composer.render();
+            renderFrame();
         }
 
         // ========== RESIZE ==========
@@ -766,18 +789,16 @@
             camera.aspect = window.innerWidth / window.innerHeight;
             camera.updateProjectionMatrix();
             renderer.setSize(window.innerWidth, window.innerHeight);
-            composer.setSize(window.innerWidth, window.innerHeight);
-            bloomPass.resolution.set(window.innerWidth, window.innerHeight);
+            if (composer) {
+                composer.setSize(window.innerWidth, window.innerHeight);
+                bloomPass.resolution.set(window.innerWidth, window.innerHeight);
+            }
             heartMaterial.uniforms.uPixelRatio.value = renderer.getPixelRatio();
         });
 
         // ========== INIT ==========
         function init() {
-            // Performance adaptation
             if (isMobile) {
-                bloomPass.strength = 0.45;
-                renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
-                heartGeometry.setDrawRange(0, Math.floor(heartParticlesCount * 0.65));
                 heartPoints.scale.setScalar(0.82);
                 camera.fov = 58;
                 camera.updateProjectionMatrix();

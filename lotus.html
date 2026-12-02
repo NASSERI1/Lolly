@@ -757,33 +757,42 @@
             camera.updateProjectionMatrix();
         }
 
-        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
+        const renderer = new THREE.WebGLRenderer({
+            antialias: !isMobile,
+            alpha: false,
+            powerPreference: isMobile ? 'low-power' : 'high-performance'
+        });
         renderer.setSize(window.innerWidth, window.innerHeight);
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.setPixelRatio(isMobile ? 1 : Math.min(window.devicePixelRatio, 2));
         renderer.outputColorSpace = THREE.SRGBColorSpace;
-        renderer.shadowMap.enabled = true;
-        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.shadowMap.enabled = !isMobile;
+        if (!isMobile) renderer.shadowMap.type = THREE.PCFSoftShadowMap;
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1.15;
+        renderer.toneMappingExposure = isMobile ? 1.05 : 1.15;
         document.body.appendChild(renderer.domElement);
 
         /* =========================================================
-           POST-PROCESSING (BLOOM)
+           POST-PROCESSING (BLOOM) — desktop only
         ========================================================= */
-        const composer = new EffectComposer(renderer);
-        const renderPass = new RenderPass(scene, camera);
-        composer.addPass(renderPass);
+        let composer = null;
+        let bloomPass = null;
+        if (!isMobile) {
+            composer = new EffectComposer(renderer);
+            composer.addPass(new RenderPass(scene, camera));
+            bloomPass = new UnrealBloomPass(
+                new THREE.Vector2(window.innerWidth, window.innerHeight),
+                0.65,
+                0.7,
+                0.12
+            );
+            composer.addPass(bloomPass);
+            composer.addPass(new OutputPass());
+        }
 
-        const bloomPass = new UnrealBloomPass(
-            new THREE.Vector2(window.innerWidth, window.innerHeight),
-            0.65,
-            0.7,
-            0.12
-        );
-        composer.addPass(bloomPass);
-
-        const outputPass = new OutputPass();
-        composer.addPass(outputPass);
+        function renderFrame() {
+            if (composer) composer.render();
+            else renderer.render(scene, camera);
+        }
 
         /* =========================================================
            LIGHTING
@@ -903,7 +912,11 @@ scene.add(goldenRim);
            PETALS (5 layered bloom)
         ========================================================= */
         const petals = [];
-        const layers = [
+        const layers = isMobile ? [
+            { count: 7, scale: 0.55, height: 0.05, spread: 0.8, tilt: 0.08 },
+            { count: 8, scale: 0.75, height: 0.14, spread: 1.1, tilt: 0.11 },
+            { count: 9, scale: 0.95, height: 0.22, spread: 1.35, tilt: 0.13 },
+        ] : [
             { count: 7, scale: 0.45, height: 0.0, spread: 0.68, tilt: 0.05 },
             { count: 9, scale: 0.58, height: 0.07, spread: 0.88, tilt: 0.08 },
             { count: 11, scale: 0.72, height: 0.13, spread: 1.08, tilt: 0.10 },
@@ -922,8 +935,8 @@ scene.add(goldenRim);
                 petal.position.y = layer.height;
                 petal.rotation.x = -0.1 - layer.tilt;
                 petal.rotation.z = 0;
-                petal.castShadow = true;
-                petal.receiveShadow = true;
+                petal.castShadow = !isMobile;
+                petal.receiveShadow = !isMobile;
 
                 pivot.add(petal);
                 flower.add(pivot);
@@ -1119,7 +1132,7 @@ scene.add(goldenRim);
         /* =========================================================
            FLOATING PARTICLES (starfield with custom shader)
         ========================================================= */
-        const particleCount = 2500;
+        const particleCount = isMobile ? 400 : 2500;
         const particlePositions = new Float32Array(particleCount * 3);
         const particleColors = new Float32Array(particleCount * 3);
         const particleSizes = new Float32Array(particleCount);
@@ -1175,7 +1188,7 @@ scene.add(goldenRim);
            FIREFLIES (wandering glowing orbs)
         ========================================================= */
         const fireflies = [];
-        const fireflyCount = 45;
+        const fireflyCount = isMobile ? 6 : 45;
 
         for (let i = 0; i < fireflyCount; i++) {
             const firefly = new THREE.Mesh(
@@ -1210,7 +1223,7 @@ scene.add(goldenRim);
            FALLING 3D PETALS
         ========================================================= */
         const fallingPetals = [];
-        const fallingPetalCount = 22;
+        const fallingPetalCount = isMobile ? 5 : 22;
 
         for (let i = 0; i < fallingPetalCount; i++) {
             const fallingPetal = new THREE.Mesh(
@@ -1325,7 +1338,7 @@ scene.add(ground);
            HEART EXPLOSION (DOM-based)
         ========================================================= */
         function createHeartExplosion(x, y) {
-            const count = 110;
+            const count = isMobile ? 18 : 110;
             for (let i = 0; i < count; i++) {
                 const heart = document.createElement('div');
                 heart.className = 'heart-particle';
@@ -1554,9 +1567,12 @@ scene.add(ground);
         /* =========================================================
            ANIMATION LOOP
         ========================================================= */
+        let frame = 0;
         function animate() {
             requestAnimationFrame(animate);
-            time += 0.014;
+            frame++;
+            if (isMobile && frame % 2 === 1) return;
+            time += isMobile ? 0.026 : 0.014;
 
             mouseX += (targetMouseX - mouseX) * 0.045;
             mouseY += (targetMouseY - mouseY) * 0.045;
@@ -1677,7 +1693,7 @@ scene.add(ground);
             camera.lookAt(0, 0.58, 0);
 
             // Render
-            composer.render();
+            renderFrame();
         }
 
         /* =========================================================
@@ -1687,31 +1703,11 @@ scene.add(ground);
             camera.aspect = window.innerWidth / window.innerHeight;
             camera.updateProjectionMatrix();
             renderer.setSize(window.innerWidth, window.innerHeight);
-            composer.setSize(window.innerWidth, window.innerHeight);
-            bloomPass.resolution.set(window.innerWidth, window.innerHeight);
-        });
-
-        /* =========================================================
-           PERFORMANCE ADAPTATION
-        ========================================================= */
-        function checkPerformance() {
-            const isMobile = /Android|iPhone|iPad|iPod|webOS/i.test(navigator.userAgent);
-            const isSmallScreen = window.innerWidth < 768;
-
-            if (isMobile || isSmallScreen) {
-                if (particles.geometry.attributes.position.count > 1200) {
-                    const newPositions = particlePositions.slice(0, 1200 * 3);
-                    particles.geometry.setAttribute('position', new THREE.BufferAttribute(newPositions, 3));
-                    particles.geometry.setDrawRange(0, 1200);
-                }
-                bloomPass.strength = 0.5;
-                renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
-                fireflies.length = Math.min(fireflies.length, 25);
-                fallingPetals.length = Math.min(fallingPetals.length, 12);
+            if (composer) {
+                composer.setSize(window.innerWidth, window.innerHeight);
+                bloomPass.resolution.set(window.innerWidth, window.innerHeight);
             }
-        }
-
-        checkPerformance();
+        });
 
         /* =========================================================
            START
@@ -1719,8 +1715,6 @@ scene.add(ground);
         animate();
 
         console.log('🌸 إلى آلاء');
-        console.log('✨ حرك الماوس | انقر للقلوب | استمع للموسيقى');
-        console.log('🦋 فراشات ونجوم ساقطة وغبار ذهبي');
     </script>
 </body>
 </html>

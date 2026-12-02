@@ -269,6 +269,15 @@
         .portal--universe { --portal-accent: var(--cosmos); --portal-glow: rgba(212, 165, 255, 0.32); --portal-edge: rgba(212, 165, 255, 0.5); }
         .portal--depths { --portal-accent: var(--ocean); --portal-glow: rgba(102, 217, 239, 0.3); --portal-edge: rgba(102, 217, 239, 0.5); }
 
+        @media (max-width: 719px) {
+            .portal {
+                backdrop-filter: none;
+                -webkit-backdrop-filter: none;
+                background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
+            }
+            #stars::before, #stars::after { animation: none; }
+        }
+
         @media (min-width: 720px) {
             body { justify-content: center; }
 
@@ -338,7 +347,8 @@
     <script>
         (function () {
             const mobile = window.matchMedia('(max-width: 720px)').matches;
-            const count = mobile ? 6 : 12;
+            const reduce = mobile || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const count = reduce ? 0 : 10;
             const frag = document.createDocumentFragment();
             for (let i = 0; i < count; i++) {
                 const petal = document.createElement('span');
