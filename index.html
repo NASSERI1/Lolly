@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>آلاء ✦ عوالمها</title>
-    <meta name="description" content="خمسة عوالم لآلاء">
+    <meta name="description" content="ستة عوالم لآلاء">
     <meta name="theme-color" content="#07010a">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -337,6 +337,7 @@
         .portal--depths { --portal-accent: var(--ocean); --portal-glow: rgba(102, 217, 239, 0.3); --portal-edge: rgba(102, 217, 239, 0.5); }
         .portal--garden { --portal-accent: var(--garden); --portal-glow: rgba(255, 228, 173, 0.28); --portal-edge: rgba(255, 228, 173, 0.52); }
         .portal--heart { --portal-accent: var(--heart); --portal-glow: rgba(255, 107, 157, 0.34); --portal-edge: rgba(255, 107, 157, 0.55); }
+        .portal--fireflies { --portal-accent: #d8f58a; --portal-glow: rgba(216, 245, 138, 0.28); --portal-edge: rgba(216, 245, 138, 0.5); }
 
         @media (max-width: 719px) {
             .portal {
@@ -368,9 +369,6 @@
                 border-radius: 26px;
             }
 
-            .portal:nth-child(4) { grid-column: 2 / span 2; }
-            .portal:nth-child(5) { grid-column: 4 / span 2; }
-
             .portal-copy { align-items: center; }
             .portal-icon { width: 50px; height: 50px; font-size: 1.4rem; }
             .portal-mark { font-size: 8.5rem; inset-inline-end: 20px; }
@@ -395,8 +393,8 @@
     <main class="hero">
         <p class="eyebrow">حكاية صُنعت بمحبة</p>
         <h1 class="brand">آلاء</h1>
-        <p class="headline">خمسة عوالم… لكِ يا آلاء</p>
-        <p class="support">اختاري عالمًا من الخمسة. كل واحد فيه شيء بسيط من قلبي إليكِ.</p>
+        <p class="headline">ستة عوالم… لكِ يا آلاء</p>
+        <p class="support">اختاري عالمًا من الستة. كل واحد فيه شيء بسيط من قلبي إليكِ.</p>
 
         <nav class="portals" aria-label="عوالم آلاء">
             <a class="portal portal--lotus" href="lotus.html">
@@ -445,6 +443,16 @@
                 <span class="portal-copy">
                     <span class="portal-name">قلب آلاء</span>
                     <span class="portal-hint">نبضٌ متوهّج</span>
+                </span>
+                <span class="portal-enter" aria-hidden="true">←</span>
+            </a>
+
+            <a class="portal portal--fireflies" href="fireflies.html">
+                <span class="portal-mark" aria-hidden="true">✧</span>
+                <span class="portal-icon" aria-hidden="true">✦</span>
+                <span class="portal-copy">
+                    <span class="portal-name">صيد اليراعات</span>
+                    <span class="portal-hint">نورٌ صغير في الليل</span>
                 </span>
                 <span class="portal-enter" aria-hidden="true">←</span>
             </a>
